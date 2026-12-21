@@ -1,0 +1,95 @@
+{
+  "question": "I have time to investigate one recurring CI problem. Which exact failed job name ran for the most total seconds across at least two distinct failed runs? Give me its name, distinct failed run count, total failed job seconds, and up to two example run IDs with the highest summed seconds for this job so I can open them. Break tied scores by ascending job name and run IDs by ascending numeric ID. Return {\"name\":string,\"failedRuns\":number,\"seconds\":number,\"examples\":[number,number]}, or null if nothing repeats.",
+  "trials": [
+    {
+      "repo": "microsoft/playwright",
+      "captured": "2026-12-21",
+      "answer": {
+        "name": "Android - ubuntu-large",
+        "failedRuns": 4,
+        "seconds": 12180,
+        "examples": [
+          50584332390,
+          50584358171
+        ]
+      },
+      "tokens": 4713,
+      "ms": 9632,
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const jobs = failedJobs();\nconst by = {};\nfor (const j of jobs) {\n  if (!by[j.name]) by[j.name] = { name: j.name, total: 0, runs: {} };\n  const g = by[j.name];\n  g.total += j.seconds;\n  g.runs[j.runId] = (g.runs[j.runId] || 0) + j.seconds;\n}\nconst cands = Object.values(by)\n  .map(g => ({ name: g.name, total: g.total, runIds: Object.keys(g.runs).map(Number), runs: g.runs }))\n  .filter(g => g.runIds.length >= 2)\n  .sort((a, b) => b.total - a.total || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));\nif (cands.length === 0) return null;\nconst top = cands[0];\nconst ex = top.runIds\n  .map(id => ({ id, s: top.runs[id] }))\n  .sort((a, b) => b.s - a.s || a.id - b.id)\n  .slice(0, 2)\n  .map(x => x.id);\nreturn { name: top.name, failedRuns: top.runIds.length, seconds: top.total, examples: ex };"
+          },
+          "chars": 101,
+          "reads": [
+            {
+              "tool": "failed_jobs",
+              "rows": 21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "microsoft/playwright",
+      "captured": "2026-12-21",
+      "answer": {
+        "name": "Android - ubuntu-large",
+        "failedRuns": 4,
+        "seconds": 12180,
+        "examples": [
+          50584332390,
+          50584358171
+        ]
+      },
+      "tokens": 4791,
+      "ms": 6440,
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const jobs = failedJobs();\nconst seen = new Set();\nconst byName = new Map();\nfor (const j of jobs) {\n  if (seen.has(j.id)) continue;\n  seen.add(j.id);\n  if (!byName.has(j.name)) byName.set(j.name, { total: 0, runs: new Map() });\n  const g = byName.get(j.name);\n  g.total += j.seconds;\n  g.runs.set(j.runId, (g.runs.get(j.runId) || 0) + j.seconds);\n}\nconst cands = [];\nfor (const [name, g] of byName) {\n  if (g.runs.size < 2) continue;\n  const ranked = [...g.runs.entries()].sort((a, b) => b[1] - a[1] || a[0] - b[0]);\n  cands.push({ name, failedRuns: g.runs.size, seconds: g.total, examples: ranked.slice(0, 2).map(r => r[0]) });\n}\ncands.sort((a, b) => b.seconds - a.seconds || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));\nconst top = cands[0];\nreturn top ? { name: top.name, failedRuns: top.failedRuns, seconds: top.seconds, examples: top.examples } : null;"
+          },
+          "chars": 101,
+          "reads": [
+            {
+              "tool": "failed_jobs",
+              "rows": 21
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repo": "microsoft/playwright",
+      "captured": "2026-12-21",
+      "answer": {
+        "name": "Android - ubuntu-large",
+        "failedRuns": 25,
+        "seconds": 70279,
+        "examples": [
+          50136486863,
+          50187045608
+        ]
+      },
+      "tokens": 4445,
+      "ms": 4724,
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const jobs = ci.failedJobs();\nconst by = {};\nfor (const j of jobs) {\n  if (!by[j.name]) by[j.name] = { name: j.name, runs: {}, seconds: 0 };\n  const g = by[j.name];\n  g.seconds += j.seconds;\n  g.runs[j.runId] = (g.runs[j.runId] || 0) + j.seconds;\n}\nconst cands = Object.values(by).filter(g => Object.keys(g.runs).length >= 2).map(g => ({\n  name: g.name,\n  failedRuns: Object.keys(g.runs).length,\n  seconds: g.seconds,\n  examples: Object.entries(g.runs).map(([id, s]) => ({ id: Number(id), s }))\n    .sort((a, b) => b.s - a.s || a.id - b.id).slice(0, 2).map(x => x.id)\n}));\ncands.sort((a, b) => b.seconds - a.seconds || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));\nconst top = cands.length ? cands[0] : null;\nreturn top ? { name: top.name, failedRuns: top.failedRuns, seconds: top.seconds, examples: top.examples } : null;"
+          },
+          "chars": 102,
+          "reads": [
+            {
+              "tool": "failed_jobs",
+              "rows": 166
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

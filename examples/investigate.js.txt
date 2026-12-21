@@ -1,0 +1,19 @@
+// Rank job names by summed duration, grouping multiple failures in a run first.
+const jobs = new Map();
+for (const { name, runId, seconds } of failedJobs()) {
+  if (!jobs.has(name)) jobs.set(name, new Map());
+  const times = jobs.get(name);
+  times.set(runId, (times.get(runId) || 0) + seconds);
+}
+const recurring = [];
+for (const [name, times] of jobs) {
+  if (times.size < 2) continue;
+  const examples = [...times]
+    .sort(([a, x], [b, y]) => y - x || a - b)
+    .slice(0, 2)
+    .map(([id]) => id);
+  const seconds = [...times.values()].reduce((a, b) => a + b, 0);
+  recurring.push({ name, failedRuns: times.size, seconds, examples });
+}
+recurring.sort((a, b) => b.seconds - a.seconds || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+return recurring[0] ?? null;

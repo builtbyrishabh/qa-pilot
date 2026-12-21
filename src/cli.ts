@@ -27,12 +27,12 @@ if (values.help || !positionals.length) {
  pnpm qa draft --goal "Show only North lessons and check Paper Cities remains visible"
  pnpm qa batch --task reviewed.json [--url http://127.0.0.1:3000/]
  pnpm qa repair --task reviewed.json --recipe approved.json
- Also: mcp, compact, full-batch. All commands except replay use Claude CLI.
+ Also: mcp, compact, full-batch, code. All commands except replay use Claude CLI.
  --out <new directory>  --headed. Omit --url for the isolated demo.`);
   process.exit(0);
 }
 const mode = z
-  .enum(["draft", "batch", "mcp", "full-batch", "compact", "replay", "repair"])
+  .enum(["draft", "code", "batch", "mcp", "full-batch", "compact", "replay", "repair"])
   .parse(positionals[0]);
 if (positionals.length !== 1) throw Error("Provide exactly one mode");
 const taskPath = values.task ?? "examples/remove.json";

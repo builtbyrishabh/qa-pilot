@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Which CI failure comes first? · QA Pilot</title>
+    <meta
+      name="description"
+      content="An interactive Code Mode experiment using public GitHub Actions data. Inspect the queries, measured tokens, timing and errors."
+    />
+    <link rel="stylesheet" href="study.css" />
+    <script type="module" src="study.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="../"
+          ><svg width="30" height="28" viewBox="0 0 34 32" aria-hidden="true">
+            <path fill="#5145da" d="M0 2h10l11 14L10 30H0l11-14Z" />
+            <path fill="#00846d" d="M14 2h10l10 14-10 14H14l10-14Z" /></svg
+          >QA Pilot</a
+        >
+        <span>Code Mode study</span>
+        <a href="#benchmark">Results</a>
+        <a href="https://github.com/builtbyrishabh/qa-pilot">GitHub ↗</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <p class="eyebrow">GitHub Actions &nbsp; / &nbsp; microsoft/playwright</p>
+        <h1>Which CI failure would you investigate first?</h1>
+        <p>
+          One engineer, one hour. Do you start with the job that fails most often or the one that
+          spends the most time failing?
+        </p>
+      </div>
+      <p id="loading" role="status">Reading the saved runs…</p>
+      <div id="study" hidden>
+        <section id="ranking" aria-label="Investigation">
+          <div class="controls">
+            <div class="toggle" aria-label="Rank failed jobs by" role="group">
+              <button data-metric="count" aria-pressed="true">Most failures</button>
+              <button data-metric="seconds" aria-pressed="false">Most time</button>
+            </div>
+            <label class="small"
+              >Sample
+              <select id="sample">
+                <option value="earlier">500 runs · Dec 17–19</option>
+                <option value="history">100 runs · Dec 20–21</option>
+              </select></label
+            >
+          </div>
+          <div class="board">
+            <div class="ranking">
+              <p class="small" id="sample-info"></p>
+              <ol id="jobs"></ol>
+            </div>
+            <aside aria-live="polite" aria-atomic="true">
+              <div class="eyebrow" id="first"></div>
+              <h2 id="winner"></h2>
+              <div class="total" id="value"></div>
+              <p id="context"></p>
+              <div id="links"></div>
+            </aside>
+          </div>
+          <p class="note">
+            The clock runs from job start to finish. Jobs can overlap, so the total can exceed
+            elapsed time. Billing and potential savings are unknown.
+            <a id="data-link">Source data ↗</a>
+          </p>
+        </section>
+        <section id="benchmark">
+          <p class="eyebrow">The experiment</p>
+          <h2>Where did Code Mode help?</h2>
+          <p class="explain">
+            I gave Claude Haiku 5.5 the same questions through a local MCP server. With Code Mode,
+            the model writes JavaScript that can filter, group and join the rows before it sees the
+            answer.
+          </p>
+          <div class="controls">
+            <label class="small"
+              >Question
+              <select id="question">
+                <option value="all">All four questions</option>
+                <option value="priorities">Rank failed jobs</option>
+                <option value="triage">Join runs and jobs</option>
+                <option value="latency">Find slow workflows</option>
+                <option value="lookup">Look up one run</option>
+              </select></label
+            ><span class="small" id="scope"></span>
+          </div>
+          <div id="scores" class="panel"></div>
+          <p class="finding" id="finding" aria-live="polite"></p>
+          <p class="note" id="method"></p>
+          <details id="inspect">
+            <summary>Inspect a model answer and its tool calls</summary>
+            <div class="controls">
+              <select aria-label="Trace question" id="trace-task"></select>
+              <select aria-label="Trace strategy" id="trace-mode"></select>
+              <select aria-label="Trace round" id="trace-round"></select>
+            </div>
+            <p id="prompt"></p>
+            <p id="trace-meta"></p>
+            <div id="trace"></div>
+          </details>
+        </section>
+        <section id="naming">
+          <p class="eyebrow">API design &nbsp; / &nbsp; paired follow-up</p>
+          <h2>Why did the model keep retrying?</h2>
+          <p class="explain">
+            On the two harder questions, the model kept giving its local variable the same name as a
+            function. I changed the names advertised by the MCP tool. Try switching the API below.
+          </p>
+          <div class="controls">
+            <div class="toggle" role="group" aria-label="API names in the MCP tool description">
+              <button data-api="focused" aria-pressed="true">runs()</button
+              ><button data-api="scoped" aria-pressed="false">ci.runs()</button>
+            </div>
+            <a class="small" href="naming.json">See all 16 answers ↗</a>
+          </div>
+          <div class="snippet" aria-live="polite">
+            <div>
+              <span class="small">First line generated in run 1</span><code id="first-line"></code>
+              <p id="js-status"></p>
+            </div>
+            <div>
+              <span class="small">Successful first tool calls</span>
+              <div id="dots" aria-hidden="true"></div>
+              <strong id="first-score"></strong>
+              <p id="js-cost"></p>
+            </div>
+          </div>
+          <p id="js-story" class="finding"></p>
+          <p class="note">
+            Same model, guided prompt and 500-run snapshot. I selected the two questions that
+            exposed the error, alternated API descriptions and ran each four times. These trials are
+            separate from the comparison above.
+          </p>
+        </section>
+        <section id="replay">
+          <p class="eyebrow">Unchanged JavaScript &nbsp; / &nbsp; zero new model calls</p>
+          <h2>Does the calculation travel?</h2>
+          <p class="explain">
+            I took the last program from each of nine guided calculations on the 100-run sample. I
+            ran them again, unchanged, on three other snapshots. A single run lookup would have
+            reused a repository-specific ID, so I left it out.
+          </p>
+          <div id="transfer"></div>
+          <p id="edge"></p>
+          <details>
+            <summary>Inspect the on-call investigation</summary>
+            <p id="case-question"></p>
+            <pre id="case-code"></pre>
+            <p id="case-meta"></p>
+            <pre id="case-answer"></pre>
+            <a
+              href="https://github.com/builtbyrishabh/qa-pilot/blob/main/examples/investigate.js.txt"
+              >Reviewed version with empty-result handling ↗</a
+            >
+          </details>
+        </section>
+        <section id="limits">
+          <p class="eyebrow">The browser test</p>
+          <h2>A renamed button broke the workflow.</h2>
+          <div class="browser">
+            <div>
+              <p id="browser-result"></p>
+              <p>Click a version to inspect the dialog at the same point in the test.</p>
+              <div class="toggle" role="group" aria-label="Dialog version">
+                <button data-version="clean" aria-pressed="true">Original</button
+                ><button data-version="layout" aria-pressed="false">Moved</button
+                ><button data-version="rename" aria-pressed="false">Renamed</button>
+              </div>
+              <p id="outcome" aria-live="polite"></p>
+            </div>
+            <a id="full-shot" href=""
+              ><img id="dialog" alt="Recorded removal dialog in the local library fixture"
+            /></a>
+          </div>
+          <p class="note">
+            <a href="browser.json">Browser trials, code and screenshots ↗</a> &nbsp;
+            <a href="../">Original QA experiment ↗</a>
+          </p>
+        </section>
+        <section class="footnotes">
+          <h2>Reproduce the results</h2>
+          <p>
+            All records are frozen. The comparison includes model output, cache reads and writes,
+            tool calls, and retries within each answer. Time includes local CLI and MCP startup.
+            GitHub collection happened once before the experiment. The custom report implements each
+            calculation in advance. Running it directly uses zero model tokens.
+          </p>
+          <div class="sources">
+            <a href="ci-study.mp4">Watch the 30-second demo ↗</a
+            ><a href="https://github.com/builtbyrishabh/qa-pilot/blob/main/CODE-MODE.md"
+              >Method and commands ↗</a
+            ><a href="large.json">500-run results</a><a href="ci.json">100-run results</a
+            ><a href="focused.json">Follow-up</a><a href="reuse.json">Replay evidence</a
+            ><a href="investigation.json">On-call example</a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      Built by <a href="https://github.com/builtbyrishabh">Rishabh Singh</a>
+    </footer>
+  </body>
+</html>

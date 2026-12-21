@@ -55,6 +55,7 @@ header {
   text-decoration: none;
   font-weight: 650;
 }
+.bar a:nth-child(2) { font-size: 14px; }
 .bar a:last-child {
   margin-left: auto;
 }

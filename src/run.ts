@@ -14,7 +14,8 @@ import {
   type Spec,
 } from "./spec.ts";
 
-export type Mode = "mcp" | "full-batch" | "compact" | "batch" | "replay" | "repair";
+export type Mode =
+  "code" | "code-replay" | "mcp" | "full-batch" | "compact" | "batch" | "replay" | "repair";
 export type Step = {
   step: number;
   action?: Action;
@@ -97,8 +98,12 @@ export async function run(
   mode: Mode,
   out: string,
   plan?: Recipe,
+  program?: string,
+  map?: string[],
 ): Promise<Run> {
   const origin = localOrigin(url);
+  if ((mode === "code-replay") !== (program !== undefined))
+    throw Error("Only code-replay takes a saved program");
   const batch = mode === "batch" || mode === "full-batch";
   if (mode === "replay" || mode === "repair") {
     if (!plan) throw Error("Missing recipe");
@@ -149,25 +154,12 @@ export async function run(
     if (mode === "mcp" || mode === "full-batch") connection = await microsoft(page);
     const history: string[] = [];
     const queue: Action[] = [];
-    for (const [i, step] of task.steps.entries()) {
+    function begin(i: number) {
       current = { step: i + 1, ms: 0, shot: String(i + 1).padStart(2, "0") + ".png" };
       result.steps.push(current);
-      let a = plan?.actions[i] ?? queue.shift();
-      if (a && a.op !== "reload" && (mode === "repair" || batch)) {
-        const control = a.op === "click" ? button(page, a.name) : textbox(page, a.name);
-        if (!(await control.count())) a = undefined;
-      }
-      if (!a) {
-        if (mode === "replay") throw Error("Missing action");
-        const view = connection
-          ? await connection.snapshot()
-          : compact(await page.locator("body").ariaSnapshot());
-        current.decision = result.usage.length + 1;
-        result.observations.push(view.length);
-        queue.length = 0;
-        queue.push(...(await predict(task, i, view, batch, result.usage, history)));
-        a = queue.shift()!;
-      }
+    }
+    async function apply(i: number, a: Action) {
+      const step = task.steps[i];
       current.action = a;
       if (plan) {
         const old = plan.actions[i];
@@ -178,7 +170,46 @@ export async function run(
       await perform(page, a);
       await check(page, step.expect);
       await screen(current);
+      if (mode === "replay" && map) {
+        const controls = compact(await page.locator("body").ariaSnapshot()).split("\n");
+        for (const c of controls) if (c && !map.includes(c)) map.push(c);
+      }
       history.push(JSON.stringify(a));
+    }
+    if (mode === "code" || mode === "code-replay") {
+      const { drive, generateProgram } = await import("./program.ts");
+      if (mode === "code") {
+        const view = compact(await page.locator("body").ariaSnapshot());
+        result.observations.push(view.length);
+        current.decision = 1;
+        program = await generateProgram(task, view, result.usage, map);
+      }
+      writeFileSync(join(out, "program.js.txt"), program!);
+      await drive(program!, page, task, async (i, a) => {
+        begin(i);
+        await apply(i, a);
+      });
+    } else {
+      for (const [i] of task.steps.entries()) {
+        begin(i);
+        let a = plan?.actions[i] ?? queue.shift();
+        if (a && a.op !== "reload" && (mode === "repair" || batch)) {
+          const control = a.op === "click" ? button(page, a.name) : textbox(page, a.name);
+          if (!(await control.count())) a = undefined;
+        }
+        if (!a) {
+          if (mode === "replay") throw Error("Missing action");
+          const view = connection
+            ? await connection.snapshot()
+            : compact(await page.locator("body").ariaSnapshot());
+          current.decision = result.usage.length + 1;
+          result.observations.push(view.length);
+          queue.length = 0;
+          queue.push(...(await predict(task, i, view, batch, result.usage, history)));
+          a = queue.shift()!;
+        }
+        await apply(i, a);
+      }
     }
     result.passed = true;
   } catch (e) {

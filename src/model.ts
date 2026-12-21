@@ -71,7 +71,13 @@ export async function predict(
     .max(batch ? task.steps.length - start : 1)
     .parse(data);
 }
-async function infer(prompt: string, instruction: string) {
+export const inferenceTimeout = 90_000;
+export class InferenceTimeout extends Error {}
+export async function infer(
+  prompt: string,
+  instruction: string,
+  connection?: { server: string; args: string[]; tools: string[] },
+) {
   const cwd = mkdtempSync(join(tmpdir(), "qa-plan-"));
   const begin = performance.now();
   try {
@@ -88,12 +94,27 @@ async function infer(prompt: string, instruction: string) {
           instruction,
           "--tools",
           "",
+          ...(connection
+            ? [
+                "--mcp-config",
+                JSON.stringify({
+                  mcpServers: {
+                    ci: {
+                      command: process.execPath,
+                      args: [connection.server, ...connection.args],
+                    },
+                  },
+                }),
+                "--allowedTools",
+                ...connection.tools.map((name) => "mcp__ci__" + name),
+              ]
+            : []),
           "--no-session-persistence",
           "--strict-mcp-config",
           "--setting-sources",
           "",
         ],
-        { cwd, timeout: 90000, stdio: ["pipe", "pipe", "ignore"] },
+        { cwd, timeout: inferenceTimeout, stdio: ["pipe", "pipe", "ignore"] },
       );
       let out = "";
       child.stdout.setEncoding("utf8").on("data", (data) => {
@@ -101,11 +122,12 @@ async function infer(prompt: string, instruction: string) {
       });
       child.on("error", reject);
       child.stdin.on("error", () => {});
-      child.on("close", (code) =>
-        code === 0
-          ? resolve(out)
-          : reject(Error("Planner unavailable. Check Claude CLI login and limits.")),
-      );
+      child.on("close", (code, signal) => {
+        if (code === 0) resolve(out);
+        else if (signal === "SIGTERM" && performance.now() - begin >= inferenceTimeout - 100)
+          reject(new InferenceTimeout("Model response timed out after 90 seconds"));
+        else reject(Error("Planner unavailable. Check Claude CLI login and limits."));
+      });
       child.stdin.end(prompt);
     });
     return parseReply(raw, Math.round(performance.now() - begin));

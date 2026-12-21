@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Teach a browser check once, replay it in CI and keep its assertions intact.",
+  "description": "Investigate CI failures with Code Mode over MCP and replay reviewed browser checks.",
   "engines": {
     "node": ">=24.12"
   },
@@ -17,13 +17,22 @@
     "compare": "node src/compare.ts",
     "evidence": "node src/publish.ts",
     "mcp": "node src/server.ts",
-    "results": "node src/results.ts"
+    "results": "node src/results.ts",
+    "ci:capture": "node src/ci/capture.ts",
+    "ci:ask": "node src/ci/ask.ts",
+    "ci:mcp": "node src/ci/server.ts",
+    "study:ci": "node src/study/ci.ts",
+    "study:browser": "node src/study/browser.ts",
+    "ci:run": "node src/ci/run.ts",
+    "study:evidence": "node src/study/evidence.ts",
+    "study:reuse": "node src/study/reuse.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
     "pixelmatch": "^8.0.0",
     "playwright": "1.67.0-alpha-2026-12-17",
     "pngjs": "^7.0.0",
+    "quickjs-emscripten": "0.32.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

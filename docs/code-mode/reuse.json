@@ -1,0 +1,791 @@
+[
+  {
+    "dataset": "history",
+    "repo": "microsoft/playwright",
+    "id": "priorities-focused-1",
+    "kind": "priorities",
+    "correct": true,
+    "answer": {
+      "byCount": {
+        "name": "merge-reports",
+        "count": 12,
+        "seconds": 283
+      },
+      "byTime": {
+        "name": "Android - ubuntu-large",
+        "count": 4,
+        "seconds": 12180
+      }
+    }
+  },
+  {
+    "dataset": "history",
+    "repo": "microsoft/playwright",
+    "id": "triage-focused-1",
+    "kind": "triage",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441570234,
+        "attempts": 4,
+        "failures": 4,
+        "failedJobSeconds": 12180
+      },
+      {
+        "workflowId": 441308228,
+        "attempts": 4,
+        "failures": 4,
+        "failedJobSeconds": 3650
+      },
+      {
+        "workflowId": 441570248,
+        "attempts": 38,
+        "failures": 12,
+        "failedJobSeconds": 283
+      }
+    ]
+  },
+  {
+    "dataset": "history",
+    "repo": "microsoft/playwright",
+    "id": "latency-focused-1",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441308218,
+        "successes": 4,
+        "p50": 1816,
+        "p95": 2024
+      },
+      {
+        "workflowId": 402102528,
+        "successes": 4,
+        "p50": 434,
+        "p95": 469
+      },
+      {
+        "workflowId": 441570245,
+        "successes": 10,
+        "p50": 224,
+        "p95": 270
+      }
+    ]
+  },
+  {
+    "dataset": "history",
+    "repo": "microsoft/playwright",
+    "id": "priorities-focused-2",
+    "kind": "priorities",
+    "correct": true,
+    "answer": {
+      "byCount": {
+        "name": "merge-reports",
+        "count": 12,
+        "seconds": 283
+      },
+      "byTime": {
+        "name": "Android - ubuntu-large",
+        "count": 4,
+        "seconds": 12180
+      }
+    }
+  },
+  {
+    "dataset": "history",
+    "repo": "microsoft/playwright",
+    "id": "triage-focused-2",
+    "kind": "triage",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441570234,
+        "attempts": 4,
+        "failures": 4,
+        "failedJobSeconds": 12180
+      },
+      {
+        "workflowId": 441308228,
+        "attempts": 4,
+        "failures": 4,
+        "failedJobSeconds": 3650
+      },
+      {
+        "workflowId": 441570248,
+        "attempts": 38,
+        "failures": 12,
+        "failedJobSeconds": 283
+      }
+    ]
+  },
+  {
+    "dataset": "history",
+    "repo": "microsoft/playwright",
+    "id": "latency-focused-2",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441308218,
+        "successes": 4,
+        "p50": 1816,
+        "p95": 2024
+      },
+      {
+        "workflowId": 402102528,
+        "successes": 4,
+        "p50": 434,
+        "p95": 469
+      },
+      {
+        "workflowId": 441570245,
+        "successes": 10,
+        "p50": 224,
+        "p95": 270
+      }
+    ]
+  },
+  {
+    "dataset": "history",
+    "repo": "microsoft/playwright",
+    "id": "priorities-focused-3",
+    "kind": "priorities",
+    "correct": true,
+    "answer": {
+      "byCount": {
+        "name": "merge-reports",
+        "count": 12,
+        "seconds": 283
+      },
+      "byTime": {
+        "name": "Android - ubuntu-large",
+        "count": 4,
+        "seconds": 12180
+      }
+    }
+  },
+  {
+    "dataset": "history",
+    "repo": "microsoft/playwright",
+    "id": "triage-focused-3",
+    "kind": "triage",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441570234,
+        "attempts": 4,
+        "failures": 4,
+        "failedJobSeconds": 12180
+      },
+      {
+        "workflowId": 441308228,
+        "attempts": 4,
+        "failures": 4,
+        "failedJobSeconds": 3650
+      },
+      {
+        "workflowId": 441570248,
+        "attempts": 38,
+        "failures": 12,
+        "failedJobSeconds": 283
+      }
+    ]
+  },
+  {
+    "dataset": "history",
+    "repo": "microsoft/playwright",
+    "id": "latency-focused-3",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441308218,
+        "successes": 4,
+        "p50": 1816,
+        "p95": 2024
+      },
+      {
+        "workflowId": 402102528,
+        "successes": 4,
+        "p50": 434,
+        "p95": 469
+      },
+      {
+        "workflowId": 441570245,
+        "successes": 10,
+        "p50": 224,
+        "p95": 270
+      }
+    ]
+  },
+  {
+    "dataset": "earlier",
+    "repo": "microsoft/playwright",
+    "id": "priorities-focused-1",
+    "kind": "priorities",
+    "correct": true,
+    "answer": {
+      "byCount": {
+        "name": "merge-reports",
+        "count": 35,
+        "seconds": 911
+      },
+      "byTime": {
+        "name": "Android - ubuntu-large",
+        "count": 25,
+        "seconds": 70279
+      }
+    }
+  },
+  {
+    "dataset": "earlier",
+    "repo": "microsoft/playwright",
+    "id": "triage-focused-1",
+    "kind": "triage",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441570234,
+        "attempts": 33,
+        "failures": 26,
+        "failedJobSeconds": 197869
+      },
+      {
+        "workflowId": 441308228,
+        "attempts": 33,
+        "failures": 18,
+        "failedJobSeconds": 26206
+      },
+      {
+        "workflowId": 441308218,
+        "attempts": 33,
+        "failures": 4,
+        "failedJobSeconds": 6094
+      },
+      {
+        "workflowId": 441570248,
+        "attempts": 131,
+        "failures": 35,
+        "failedJobSeconds": 911
+      },
+      {
+        "workflowId": 441570241,
+        "attempts": 4,
+        "failures": 1,
+        "failedJobSeconds": 19
+      }
+    ]
+  },
+  {
+    "dataset": "earlier",
+    "repo": "microsoft/playwright",
+    "id": "latency-focused-1",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441570234,
+        "successes": 7,
+        "p50": 4745,
+        "p95": 6097
+      },
+      {
+        "workflowId": 441308228,
+        "successes": 15,
+        "p50": 2133,
+        "p95": 5925
+      },
+      {
+        "workflowId": 441308218,
+        "successes": 29,
+        "p50": 2143,
+        "p95": 3710
+      }
+    ]
+  },
+  {
+    "dataset": "earlier",
+    "repo": "microsoft/playwright",
+    "id": "priorities-focused-2",
+    "kind": "priorities",
+    "correct": true,
+    "answer": {
+      "byCount": {
+        "name": "merge-reports",
+        "count": 35,
+        "seconds": 911
+      },
+      "byTime": {
+        "name": "Android - ubuntu-large",
+        "count": 25,
+        "seconds": 70279
+      }
+    }
+  },
+  {
+    "dataset": "earlier",
+    "repo": "microsoft/playwright",
+    "id": "triage-focused-2",
+    "kind": "triage",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441570234,
+        "attempts": 33,
+        "failures": 26,
+        "failedJobSeconds": 197869
+      },
+      {
+        "workflowId": 441308228,
+        "attempts": 33,
+        "failures": 18,
+        "failedJobSeconds": 26206
+      },
+      {
+        "workflowId": 441308218,
+        "attempts": 33,
+        "failures": 4,
+        "failedJobSeconds": 6094
+      },
+      {
+        "workflowId": 441570248,
+        "attempts": 131,
+        "failures": 35,
+        "failedJobSeconds": 911
+      },
+      {
+        "workflowId": 441570241,
+        "attempts": 4,
+        "failures": 1,
+        "failedJobSeconds": 19
+      }
+    ]
+  },
+  {
+    "dataset": "earlier",
+    "repo": "microsoft/playwright",
+    "id": "latency-focused-2",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441570234,
+        "successes": 7,
+        "p50": 4745,
+        "p95": 6097
+      },
+      {
+        "workflowId": 441308228,
+        "successes": 15,
+        "p50": 2133,
+        "p95": 5925
+      },
+      {
+        "workflowId": 441308218,
+        "successes": 29,
+        "p50": 2143,
+        "p95": 3710
+      }
+    ]
+  },
+  {
+    "dataset": "earlier",
+    "repo": "microsoft/playwright",
+    "id": "priorities-focused-3",
+    "kind": "priorities",
+    "correct": true,
+    "answer": {
+      "byCount": {
+        "name": "merge-reports",
+        "count": 35,
+        "seconds": 911
+      },
+      "byTime": {
+        "name": "Android - ubuntu-large",
+        "count": 25,
+        "seconds": 70279
+      }
+    }
+  },
+  {
+    "dataset": "earlier",
+    "repo": "microsoft/playwright",
+    "id": "triage-focused-3",
+    "kind": "triage",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441570234,
+        "attempts": 33,
+        "failures": 26,
+        "failedJobSeconds": 197869
+      },
+      {
+        "workflowId": 441308228,
+        "attempts": 33,
+        "failures": 18,
+        "failedJobSeconds": 26206
+      },
+      {
+        "workflowId": 441308218,
+        "attempts": 33,
+        "failures": 4,
+        "failedJobSeconds": 6094
+      },
+      {
+        "workflowId": 441570248,
+        "attempts": 131,
+        "failures": 35,
+        "failedJobSeconds": 911
+      },
+      {
+        "workflowId": 441570241,
+        "attempts": 4,
+        "failures": 1,
+        "failedJobSeconds": 19
+      }
+    ]
+  },
+  {
+    "dataset": "earlier",
+    "repo": "microsoft/playwright",
+    "id": "latency-focused-3",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 441570234,
+        "successes": 7,
+        "p50": 4745,
+        "p95": 6097
+      },
+      {
+        "workflowId": 441308228,
+        "successes": 15,
+        "p50": 2133,
+        "p95": 5925
+      },
+      {
+        "workflowId": 441308218,
+        "successes": 29,
+        "p50": 2143,
+        "p95": 3710
+      }
+    ]
+  },
+  {
+    "dataset": "vite",
+    "repo": "vitejs/vite",
+    "id": "priorities-focused-1",
+    "kind": "priorities",
+    "correct": true,
+    "answer": {
+      "byCount": {
+        "name": "Build&Test: node-20, ubuntu-latest",
+        "count": 1,
+        "seconds": 49
+      },
+      "byTime": {
+        "name": "Build&Test: node-26, windows-latest",
+        "count": 1,
+        "seconds": 148
+      }
+    }
+  },
+  {
+    "dataset": "vite",
+    "repo": "vitejs/vite",
+    "id": "triage-focused-1",
+    "kind": "triage",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 6990137,
+        "attempts": 11,
+        "failures": 2,
+        "failedJobSeconds": 276
+      }
+    ]
+  },
+  {
+    "dataset": "vite",
+    "repo": "vitejs/vite",
+    "id": "latency-focused-1",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 6990137,
+        "successes": 9,
+        "p50": 303,
+        "p95": 358
+      },
+      {
+        "workflowId": 119782365,
+        "successes": 12,
+        "p50": 32,
+        "p95": 83
+      },
+      {
+        "workflowId": 19783308,
+        "successes": 12,
+        "p50": 44,
+        "p95": 77
+      }
+    ]
+  },
+  {
+    "dataset": "vite",
+    "repo": "vitejs/vite",
+    "id": "priorities-focused-2",
+    "kind": "priorities",
+    "correct": true,
+    "answer": {
+      "byCount": {
+        "name": "Build&Test: node-20, ubuntu-latest",
+        "count": 1,
+        "seconds": 49
+      },
+      "byTime": {
+        "name": "Build&Test: node-26, windows-latest",
+        "count": 1,
+        "seconds": 148
+      }
+    }
+  },
+  {
+    "dataset": "vite",
+    "repo": "vitejs/vite",
+    "id": "triage-focused-2",
+    "kind": "triage",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 6990137,
+        "attempts": 11,
+        "failures": 2,
+        "failedJobSeconds": 276
+      }
+    ]
+  },
+  {
+    "dataset": "vite",
+    "repo": "vitejs/vite",
+    "id": "latency-focused-2",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 6990137,
+        "successes": 9,
+        "p50": 303,
+        "p95": 358
+      },
+      {
+        "workflowId": 119782365,
+        "successes": 12,
+        "p50": 32,
+        "p95": 83
+      },
+      {
+        "workflowId": 19783308,
+        "successes": 12,
+        "p50": 44,
+        "p95": 77
+      }
+    ]
+  },
+  {
+    "dataset": "vite",
+    "repo": "vitejs/vite",
+    "id": "priorities-focused-3",
+    "kind": "priorities",
+    "correct": true,
+    "answer": {
+      "byCount": {
+        "name": "Build&Test: node-20, ubuntu-latest",
+        "count": 1,
+        "seconds": 49
+      },
+      "byTime": {
+        "name": "Build&Test: node-26, windows-latest",
+        "count": 1,
+        "seconds": 148
+      }
+    }
+  },
+  {
+    "dataset": "vite",
+    "repo": "vitejs/vite",
+    "id": "triage-focused-3",
+    "kind": "triage",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 6990137,
+        "attempts": 11,
+        "failures": 2,
+        "failedJobSeconds": 276
+      }
+    ]
+  },
+  {
+    "dataset": "vite",
+    "repo": "vitejs/vite",
+    "id": "latency-focused-3",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 6990137,
+        "successes": 9,
+        "p50": 303,
+        "p95": 358
+      },
+      {
+        "workflowId": 119782365,
+        "successes": 12,
+        "p50": 32,
+        "p95": 83
+      },
+      {
+        "workflowId": 19783308,
+        "successes": 12,
+        "p50": 44,
+        "p95": 77
+      }
+    ]
+  },
+  {
+    "dataset": "vscode",
+    "repo": "microsoft/vscode",
+    "id": "priorities-focused-1",
+    "kind": "priorities",
+    "correct": true,
+    "answer": {
+      "byCount": null,
+      "byTime": null
+    }
+  },
+  {
+    "dataset": "vscode",
+    "repo": "microsoft/vscode",
+    "id": "triage-focused-1",
+    "kind": "triage",
+    "correct": true,
+    "answer": []
+  },
+  {
+    "dataset": "vscode",
+    "repo": "microsoft/vscode",
+    "id": "latency-focused-1",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 281026648,
+        "successes": 18,
+        "p50": 415,
+        "p95": 1017
+      },
+      {
+        "workflowId": 429491690,
+        "successes": 15,
+        "p50": 534,
+        "p95": 565
+      },
+      {
+        "workflowId": 448903913,
+        "successes": 9,
+        "p50": 43,
+        "p95": 47
+      }
+    ]
+  },
+  {
+    "dataset": "vscode",
+    "repo": "microsoft/vscode",
+    "id": "priorities-focused-2",
+    "kind": "priorities",
+    "correct": false,
+    "error": "cannot read property 'name' of undefined"
+  },
+  {
+    "dataset": "vscode",
+    "repo": "microsoft/vscode",
+    "id": "triage-focused-2",
+    "kind": "triage",
+    "correct": true,
+    "answer": []
+  },
+  {
+    "dataset": "vscode",
+    "repo": "microsoft/vscode",
+    "id": "latency-focused-2",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 281026648,
+        "successes": 18,
+        "p50": 415,
+        "p95": 1017
+      },
+      {
+        "workflowId": 429491690,
+        "successes": 15,
+        "p50": 534,
+        "p95": 565
+      },
+      {
+        "workflowId": 448903913,
+        "successes": 9,
+        "p50": 43,
+        "p95": 47
+      }
+    ]
+  },
+  {
+    "dataset": "vscode",
+    "repo": "microsoft/vscode",
+    "id": "priorities-focused-3",
+    "kind": "priorities",
+    "correct": false,
+    "error": "cannot read property 'name' of undefined"
+  },
+  {
+    "dataset": "vscode",
+    "repo": "microsoft/vscode",
+    "id": "triage-focused-3",
+    "kind": "triage",
+    "correct": true,
+    "answer": []
+  },
+  {
+    "dataset": "vscode",
+    "repo": "microsoft/vscode",
+    "id": "latency-focused-3",
+    "kind": "latency",
+    "correct": true,
+    "answer": [
+      {
+        "workflowId": 281026648,
+        "successes": 18,
+        "p50": 415,
+        "p95": 1017
+      },
+      {
+        "workflowId": 429491690,
+        "successes": 15,
+        "p50": 534,
+        "p95": 565
+      },
+      {
+        "workflowId": 448903913,
+        "successes": 9,
+        "p50": 43,
+        "p95": 47
+      }
+    ]
+  }
+]

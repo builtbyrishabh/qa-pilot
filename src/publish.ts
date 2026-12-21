@@ -68,8 +68,9 @@ for (const { id, result } of data) {
 const output = { meta, measured, catches, tasks, mutations, data };
 writeFileSync(join(dest, "results.json"), JSON.stringify(output, null, 2) + "\n");
 if (resolve(dest) !== resolve("docs")) {
-  for (const file of ["index.html", "app.js", "style.css", "visual"])
+  for (const file of ["index.html", "app.js", "style.css", "visual", "code-mode"])
     cpSync(join("docs", file), join(dest, file), { recursive: true });
+  cpSync("docs/frames", join(dest, "frames"), { recursive: true, force: false });
 }
 console.table(measured);
 console.table(catches);

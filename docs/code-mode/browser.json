@@ -1,0 +1,5934 @@
+{
+  "rounds": 3,
+  "results": [
+    {
+      "id": "remove-clean-map-0",
+      "variant": "clean",
+      "arm": "map",
+      "round": 0,
+      "correct": true,
+      "map": [
+        "- heading \"Source library\" [level=1]",
+        "- textbox \"Creator handle\" [required]:",
+        "- button \"Preview source\"",
+        "- status",
+        "- button \"All 12\"",
+        "- button \"Atlas 4\" [pressed]",
+        "- button \"North 4\"",
+        "- button \"Forma 4\"",
+        "- button \"Remove Quiet Systems\": Remove",
+        "- button \"Remove Signal Paths\": Remove",
+        "- button \"Remove Winter Light\": Remove",
+        "- button \"Remove Small Objects\": Remove",
+        "- dialog \"Remove this source?\":",
+        "- heading \"Remove this source?\" [level=2]",
+        "- button \"Keep source\"",
+        "- button \"Remove source\"",
+        "- button \"All 11\"",
+        "- button \"Atlas 3\" [pressed]",
+        "- button \"All 11\" [pressed]",
+        "- button \"Atlas 3\"",
+        "- button \"Remove Paper Cities\": Remove",
+        "- button \"Remove Soft Shapes\": Remove",
+        "- button \"Remove Line Studies\": Remove",
+        "- button \"Remove Open Space\": Remove",
+        "- button \"Remove Map Room\": Remove",
+        "- button \"Remove Pastel Forms\": Remove",
+        "- button \"Remove The Long Way\": Remove",
+        "- button \"Remove New Terrain\": Remove"
+      ],
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": true,
+        "ms": 758,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 307,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 395,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 464,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 529,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 597,
+            "shot": "../frames/aac9c8b3ad48d6255e6c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 660,
+            "shot": "../frames/6fa1ea31636d284674ea.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 752,
+            "shot": "../frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "remove-clean-batch-1",
+      "variant": "clean",
+      "arm": "batch",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "batch",
+        "passed": true,
+        "ms": 7963,
+        "tokens": 3092,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 862,
+            "output": 294,
+            "usd": 0.00023382,
+            "ms": 3626
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 389,
+            "read": 826,
+            "output": 327,
+            "usd": 0.0005034600000000001,
+            "ms": 3749
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 127,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3848,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3923,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 7744,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 7806,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 7868,
+            "shot": "../frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 7961,
+            "shot": "../frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          475
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-code-1",
+      "variant": "clean",
+      "arm": "code",
+      "round": 1,
+      "correct": false,
+      "program": "const before = ui.buttons();\nconst requireControl = (list, name) => {\n  if (list.indexOf(name) === -1) throw new Error(\"Missing control: \" + name);\n};\nconst newControls = (later, earlier) => later.filter(n => earlier.indexOf(n) === -1);\nconst uniqueMatch = (list, pattern, label) => {\n  if (list.length !== 1) throw new Error(\"Ambiguous or missing \" + label + \": found \" + list.length + \" matching \" + pattern);\n  return list[0];\n};\n\nrequireControl(before, \"Atlas 4\");\nui.click(\"Atlas 4\");\n\nconst afterFilter = ui.buttons();\nrequireControl(afterFilter, \"Remove Quiet Systems\");\n\nui.click(\"Remove Quiet Systems\");\nconst dialogOpen = ui.buttons();\nconst dialogControlsA = newControls(dialogOpen, afterFilter);\nconst cancelButton = uniqueMatch(dialogControlsA.filter(n => /cancel/i.test(n)), \"cancel\", \"cancel control\");\nui.click(cancelButton);\n\nconst afterCancel = ui.buttons();\nrequireControl(afterCancel, \"Remove Quiet Systems\");\n\nui.click(\"Remove Quiet Systems\");\nconst dialogReopen = ui.buttons();\nconst dialogControlsB = newControls(dialogReopen, afterCancel);\nconst confirmButton = uniqueMatch(dialogControlsB.filter(n => /confirm/i.test(n)), \"confirm\", \"confirm control\");\nui.click(confirmButton);\n\nui.reload();\n\nconst finalButtons = ui.buttons();\nif (finalButtons.indexOf(\"Remove Quiet Systems\") !== -1) {\n  throw new Error(\"Quiet Systems still present after reload\");\n}\nconst otherRemoves = before.filter(n => n.indexOf(\"Remove \") === 0 && n !== \"Remove Quiet Systems\");\notherRemoves.forEach(n => {\n  if (finalButtons.indexOf(n) === -1) throw new Error(\"Unexpected removal: \" + n);\n});",
+      "result": {
+        "task": "remove",
+        "mode": "code",
+        "passed": false,
+        "ms": 12139,
+        "tokens": 3746,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 897,
+            "output": 2456,
+            "usd": 0.00149347,
+            "ms": 11769
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 131,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 12027,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 12137,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+          }
+        ],
+        "observations": [
+          657
+        ],
+        "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+      }
+    },
+    {
+      "id": "remove-clean-mapped-1",
+      "variant": "clean",
+      "arm": "mapped",
+      "round": 1,
+      "correct": true,
+      "program": "const ui_names = () => ui.buttons();\nconst countOf = (arr, name) => arr.filter((x) => x === name).length;\nconst requireOne = (arr, name) => {\n  const c = countOf(arr, name);\n  if (c !== 1) throw new Error(\"Expected exactly one button \\\"\" + name + \"\\\", found \" + c);\n};\nconst removeCount = (arr) => arr.filter((x) => x.startsWith(\"Remove \")).length;\n\n// 1. Filter the library to Atlas (expected count 4)\nlet b = ui_names();\nrequireOne(b, \"Atlas 4\");\nui.click(\"Atlas 4\");\n\n// Verify the Atlas filter shows 4 sources and includes Quiet Systems\nb = ui_names();\nif (removeCount(b) !== 4) throw new Error(\"Atlas filter should show 4 sources, found \" + removeCount(b));\nrequireOne(b, \"Remove Quiet Systems\");\n\n// 2. Open the removal dialog for Quiet Systems\nui.click(\"Remove Quiet Systems\");\nb = ui_names();\nrequireOne(b, \"Keep source\");\nrequireOne(b, \"Remove source\");\n\n// 3. Cancel this removal\nui.click(\"Keep source\");\n\n// Verify the item survives the cancel (Atlas still shows 4)\nb = ui_names();\nrequireOne(b, \"Remove Quiet Systems\");\nif (removeCount(b) !== 4) throw new Error(\"After cancel, Atlas should still show 4 sources, found \" + removeCount(b));\n\n// 4. Reopen the removal dialog for Quiet Systems\nui.click(\"Remove Quiet Systems\");\nb = ui_names();\nrequireOne(b, \"Keep source\");\nrequireOne(b, \"Remove source\");\n\n// 5. Confirm removal\nui.click(\"Remove source\");\n\n// 6. Reload the page\nui.reload();\n\n// Verify after refresh: Quiet Systems is gone and the total is 11\nb = ui_names();\nif (countOf(b, \"Remove Quiet Systems\") !== 0) throw new Error(\"Quiet Systems still present after reload\");\nrequireOne(b, \"All 11\");",
+      "result": {
+        "task": "remove",
+        "mode": "code",
+        "passed": true,
+        "ms": 14874,
+        "tokens": 4445,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1731,
+            "read": 0,
+            "output": 2712,
+            "usd": 0.0019248,
+            "ms": 13840
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 155,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 14377,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 14464,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 14531,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 14610,
+            "shot": "../frames/aac9c8b3ad48d6255e6c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 14679,
+            "shot": "../frames/6fa1ea31636d284674ea.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 14857,
+            "shot": "../frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-code-2",
+      "variant": "clean",
+      "arm": "code",
+      "round": 2,
+      "correct": false,
+      "program": "const findOne = (names, pred, label) => {\n  const matches = names.filter(pred);\n  if (matches.length !== 1) {\n    throw new Error(\"Ambiguous or missing control: \" + label + \" (matches: \" + matches.length + \")\");\n  }\n  return matches[0];\n};\n\nlet names = ui.buttons();\nui.click(findOne(names, n => n === \"Atlas 4\", \"Atlas filter\"));\n\nnames = ui.buttons();\nui.click(findOne(names, n => n === \"Remove Quiet Systems\", \"Remove Quiet Systems\"));\n\nnames = ui.buttons();\nui.click(findOne(names, n => /^cancel/i.test(n), \"Cancel in removal dialog\"));\n\nnames = ui.buttons();\nif (!names.includes(\"Remove Quiet Systems\")) {\n  throw new Error(\"Quiet Systems was missing after cancel\");\n}\n\nui.click(findOne(names, n => n === \"Remove Quiet Systems\", \"Reopen removal dialog for Quiet Systems\"));\n\nnames = ui.buttons();\nui.click(findOne(names, n => /confirm/i.test(n) && n !== \"Remove Quiet Systems\", \"Confirm removal\"));\n\nui.reload();\n\nnames = ui.buttons();\nif (names.includes(\"Remove Quiet Systems\")) {\n  throw new Error(\"Quiet Systems still present after reload\");\n}\n\nreturn names;",
+      "result": {
+        "task": "remove",
+        "mode": "code",
+        "passed": false,
+        "ms": 11204,
+        "tokens": 3364,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 897,
+            "output": 2074,
+            "usd": 0.00130247,
+            "ms": 10824
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 182,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 11095,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 11203,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+          }
+        ],
+        "observations": [
+          657
+        ],
+        "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+      }
+    },
+    {
+      "id": "remove-clean-mapped-2",
+      "variant": "clean",
+      "arm": "mapped",
+      "round": 2,
+      "correct": true,
+      "program": "const ids = ui.buttons();\nconst target = \"Remove Quiet Systems\";\nconst count = (list, name) => list.filter(n => n === name).length;\n\nif (count(ids, \"Atlas 4\") !== 1) throw new Error(\"Atlas 4 filter is missing or ambiguous\");\nui.click(\"Atlas 4\");\n\nlet s = ui.buttons();\nif (count(s, target) !== 1) throw new Error(\"Remove Quiet Systems not found exactly once after Atlas filter\");\nui.click(target);\n\ns = ui.buttons();\nif (count(s, \"Keep source\") !== 1 || count(s, \"Remove source\") !== 1) throw new Error(\"Removal dialog controls missing or ambiguous\");\nui.click(\"Keep source\");\n\ns = ui.buttons();\nif (count(s, target) !== 1) throw new Error(\"Quiet Systems did not survive cancel\");\n\nui.click(target);\n\ns = ui.buttons();\nif (count(s, \"Keep source\") !== 1 || count(s, \"Remove source\") !== 1) throw new Error(\"Reopened removal dialog controls missing or ambiguous\");\nui.click(\"Remove source\");\n\nui.reload();\n\ns = ui.buttons();\nif (count(s, target) !== 0) throw new Error(\"Quiet Systems still present after reload\");",
+      "result": {
+        "task": "remove",
+        "mode": "code",
+        "passed": true,
+        "ms": 9512,
+        "tokens": 3434,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 1340,
+            "output": 1702,
+            "usd": 0.001165,
+            "ms": 8809
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 123,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 9027,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 9107,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 9210,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 9297,
+            "shot": "../frames/aac9c8b3ad48d6255e6c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 9367,
+            "shot": "../frames/6fa1ea31636d284674ea.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 9505,
+            "shot": "../frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-batch-2",
+      "variant": "clean",
+      "arm": "batch",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "batch",
+        "passed": true,
+        "ms": 8791,
+        "tokens": 3089,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 862,
+            "output": 293,
+            "usd": 0.00052652,
+            "ms": 4017
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 826,
+            "output": 321,
+            "usd": 0.00042286000000000005,
+            "ms": 4057
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 271,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4391,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 4459,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 8575,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 8638,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 8700,
+            "shot": "../frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 8790,
+            "shot": "../frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          475
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-mapped-3",
+      "variant": "clean",
+      "arm": "mapped",
+      "round": 3,
+      "correct": true,
+      "program": "function requireOne(list, name) {\n  const matches = list.filter((b) => b === name);\n  if (matches.length !== 1) {\n    throw new Error(\"Expected exactly one control named \\\"\" + name + \"\\\", found \" + matches.length + \". Aborting.\");\n  }\n  return name;\n}\n\nfunction has(list, name) {\n  return list.filter((b) => b === name).length === 1;\n}\n\nconst target = \"Remove Quiet Systems\";\nconst filterAtlas = \"Atlas 4\";\nconst cancelBtn = \"Keep source\";\nconst confirmBtn = \"Remove source\";\n\n// 1. Filter the library to Atlas.\nconst initial = ui.buttons();\nrequireOne(initial, filterAtlas);\nui.click(filterAtlas);\n\n// 2. Open the removal dialog for Quiet Systems.\nconst afterFilter = ui.buttons();\nrequireOne(afterFilter, target);\nui.click(target);\n\n// 3. Cancel this removal.\nconst dialogOpen1 = ui.buttons();\nrequireOne(dialogOpen1, cancelBtn);\nrequireOne(dialogOpen1, confirmBtn);\nui.click(cancelBtn);\n\n// Check the item survived the cancel.\nconst afterCancel = ui.buttons();\nif (!has(afterCancel, target)) {\n  throw new Error(\"Quiet Systems is missing after cancel. Aborting.\");\n}\n\n// 4. Reopen the removal dialog for Quiet Systems.\nrequireOne(afterCancel, target);\nui.click(target);\n\n// 5. Confirm removal.\nconst dialogOpen2 = ui.buttons();\nrequireOne(dialogOpen2, cancelBtn);\nrequireOne(dialogOpen2, confirmBtn);\nui.click(confirmBtn);\n\n// 6. Reload the page.\nui.reload();\n\n// Verify the library after refresh.\nconst afterReload = ui.buttons();\nif (has(afterReload, target)) {\n  throw new Error(\"Quiet Systems is still present after reload. Verification failed.\");\n}\nconst otherSourcesPresent = [\n  \"Remove Paper Cities\",\n  \"Remove Soft Shapes\",\n  \"Remove Signal Paths\",\n  \"Remove Line Studies\",\n  \"Remove Open Space\",\n  \"Remove Winter Light\",\n  \"Remove Map Room\",\n  \"Remove Pastel Forms\",\n  \"Remove Small Objects\",\n  \"Remove The Long Way\",\n  \"Remove New Terrain\",\n].every((n) => has(afterReload, n));\n\nif (!otherSourcesPresent) {\n  throw new Error(\"One or more other sources are missing after reload. Verification failed.\");\n}\n\n({\n  removed: target,\n  cancelVerified: true,\n  reloadVerified: true,\n  remainingSourceCount: afterReload.filter((b) => b.startsWith(\"Remove \")).length,\n});",
+      "result": {
+        "task": "remove",
+        "mode": "code",
+        "passed": true,
+        "ms": 11801,
+        "tokens": 4118,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 1340,
+            "output": 2386,
+            "usd": 0.0016105,
+            "ms": 11216
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 133,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 11449,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 11509,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 11575,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 11644,
+            "shot": "../frames/aac9c8b3ad48d6255e6c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 11705,
+            "shot": "../frames/6fa1ea31636d284674ea.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 11796,
+            "shot": "../frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-batch-3",
+      "variant": "clean",
+      "arm": "batch",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "batch",
+        "passed": true,
+        "ms": 9579,
+        "tokens": 3221,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 862,
+            "output": 335,
+            "usd": 0.0005706200000000001,
+            "ms": 4966
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 826,
+            "output": 413,
+            "usd": 0.00057186,
+            "ms": 4085
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 113,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 5165,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 5224,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 9359,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 9424,
+            "shot": "../frames/aac9c8b3ad48d6255e6c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 9486,
+            "shot": "../frames/6fa1ea31636d284674ea.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 9577,
+            "shot": "../frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          475
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-code-3",
+      "variant": "clean",
+      "arm": "code",
+      "round": 3,
+      "correct": false,
+      "program": "const OPENER = \"Remove Quiet Systems\";\nconst ATLAS_FILTER = \"Atlas 4\";\n\nfunction one(list, pred, label) {\n  const matches = list.filter(pred);\n  if (matches.length !== 1) {\n    throw new Error(\"Aborting: \" + label + \" matched \" + matches.length + \" controls, expected 1\");\n  }\n  return matches[0];\n}\n\nfunction hasButton(name) {\n  return ui.buttons().indexOf(name) !== -1;\n}\n\n// 1. Filter the library to Atlas.\nconst initial = ui.buttons();\none(initial, n => n === ATLAS_FILTER, \"Atlas filter\");\nui.click(ATLAS_FILTER);\n\n// 2. Open the removal dialog for Quiet Systems.\nconst beforeOpen1 = ui.buttons();\nconst opener1 = one(beforeOpen1, n => n === OPENER, \"Quiet Systems removal opener\");\nui.click(opener1);\n\n// 3. Find the dialog's cancel control at runtime and cancel.\nconst dialog1 = ui.buttons().filter(n => beforeOpen1.indexOf(n) === -1);\nconst cancelControl = one(dialog1, n => /cancel/i.test(n), \"dialog cancel control\");\nui.click(cancelControl);\n\n// 4. Confirm the item survived the cancel.\nif (!hasButton(OPENER)) {\n  throw new Error(\"Aborting: Quiet Systems is missing after cancel\");\n}\n\n// 5. Reopen the removal dialog for Quiet Systems.\nconst beforeOpen2 = ui.buttons();\nconst opener2 = one(beforeOpen2, n => n === OPENER, \"Quiet Systems removal opener (reopen)\");\nui.click(opener2);\n\n// 6. Find the confirm control at runtime and confirm removal.\nconst dialog2 = ui.buttons().filter(n => beforeOpen2.indexOf(n) === -1);\nconst confirmControl = one(\n  dialog2,\n  n => n !== OPENER && n !== cancelControl && /confirm|remove/i.test(n),\n  \"dialog confirm control\"\n);\nui.click(confirmControl);\n\n// 7. Reload the page.\nui.reload();\n\n// 8. Verify the library after refresh: Quiet Systems should be gone.\nif (hasButton(OPENER)) {\n  throw new Error(\"Aborting: Quiet Systems is still present after reload\");\n}",
+      "result": {
+        "task": "remove",
+        "mode": "code",
+        "passed": false,
+        "ms": 12045,
+        "tokens": 3865,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 897,
+            "output": 2575,
+            "usd": 0.00166697,
+            "ms": 11707
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 117,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 11931,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 12043,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+          }
+        ],
+        "observations": [
+          657
+        ],
+        "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+      }
+    },
+    {
+      "id": "remove-layout-recipe-0",
+      "variant": "layout",
+      "arm": "recipe",
+      "round": 0,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": true,
+        "ms": 1068,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 264,
+            "shot": "../frames/5872afca71396403494d.png"
+          },
+          {
+            "step": 1,
+            "ms": 402,
+            "shot": "../frames/e888e10a7dc5eabdeff0.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 520,
+            "shot": "../frames/1944bc2466a161b63a68.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 634,
+            "shot": "../frames/e888e10a7dc5eabdeff0.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 751,
+            "shot": "../frames/1944bc2466a161b63a68.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 854,
+            "shot": "../frames/1a27ec4c303ea89abc32.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 1067,
+            "shot": "../frames/12a08e3f30fb32744a72.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "remove-layout-code-1",
+      "variant": "layout",
+      "arm": "code",
+      "round": 1,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 616,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 252,
+            "shot": "../frames/5872afca71396403494d.png"
+          },
+          {
+            "step": 1,
+            "ms": 415,
+            "shot": "../frames/e888e10a7dc5eabdeff0.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 614,
+            "shot": "../frames/1944bc2466a161b63a68.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+      },
+      "sourceId": "remove-clean-code-1"
+    },
+    {
+      "id": "remove-layout-mapped-1",
+      "variant": "layout",
+      "arm": "mapped",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": true,
+        "ms": 1029,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 242,
+            "shot": "../frames/5872afca71396403494d.png"
+          },
+          {
+            "step": 1,
+            "ms": 381,
+            "shot": "../frames/e888e10a7dc5eabdeff0.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 497,
+            "shot": "../frames/1944bc2466a161b63a68.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 613,
+            "shot": "../frames/e888e10a7dc5eabdeff0.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 730,
+            "shot": "../frames/1944bc2466a161b63a68.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 832,
+            "shot": "../frames/1a27ec4c303ea89abc32.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 1023,
+            "shot": "../frames/12a08e3f30fb32744a72.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": []
+      },
+      "sourceId": "remove-clean-mapped-1"
+    },
+    {
+      "id": "remove-layout-code-2",
+      "variant": "layout",
+      "arm": "code",
+      "round": 2,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 589,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 248,
+            "shot": "../frames/5872afca71396403494d.png"
+          },
+          {
+            "step": 1,
+            "ms": 384,
+            "shot": "../frames/e888e10a7dc5eabdeff0.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 587,
+            "shot": "../frames/1944bc2466a161b63a68.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+      },
+      "sourceId": "remove-clean-code-2"
+    },
+    {
+      "id": "remove-layout-mapped-2",
+      "variant": "layout",
+      "arm": "mapped",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": true,
+        "ms": 1083,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 291,
+            "shot": "../frames/5872afca71396403494d.png"
+          },
+          {
+            "step": 1,
+            "ms": 429,
+            "shot": "../frames/e888e10a7dc5eabdeff0.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 545,
+            "shot": "../frames/1944bc2466a161b63a68.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 661,
+            "shot": "../frames/e888e10a7dc5eabdeff0.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 779,
+            "shot": "../frames/1944bc2466a161b63a68.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 880,
+            "shot": "../frames/1a27ec4c303ea89abc32.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 1077,
+            "shot": "../frames/12a08e3f30fb32744a72.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": []
+      },
+      "sourceId": "remove-clean-mapped-2"
+    },
+    {
+      "id": "remove-layout-mapped-3",
+      "variant": "layout",
+      "arm": "mapped",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": true,
+        "ms": 1127,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 259,
+            "shot": "../frames/5872afca71396403494d.png"
+          },
+          {
+            "step": 1,
+            "ms": 397,
+            "shot": "../frames/e888e10a7dc5eabdeff0.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 550,
+            "shot": "../frames/1944bc2466a161b63a68.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 666,
+            "shot": "../frames/e888e10a7dc5eabdeff0.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 797,
+            "shot": "../frames/1944bc2466a161b63a68.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 900,
+            "shot": "../frames/1a27ec4c303ea89abc32.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 1115,
+            "shot": "../frames/12a08e3f30fb32744a72.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": []
+      },
+      "sourceId": "remove-clean-mapped-3"
+    },
+    {
+      "id": "remove-layout-code-3",
+      "variant": "layout",
+      "arm": "code",
+      "round": 3,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 620,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 261,
+            "shot": "../frames/5872afca71396403494d.png"
+          },
+          {
+            "step": 1,
+            "ms": 402,
+            "shot": "../frames/e888e10a7dc5eabdeff0.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 618,
+            "shot": "../frames/1944bc2466a161b63a68.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+          }
+        ],
+        "observations": [],
+        "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+      },
+      "sourceId": "remove-clean-code-3"
+    },
+    {
+      "id": "remove-rename-recipe-0",
+      "variant": "rename",
+      "arm": "recipe",
+      "round": 0,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2805,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 118,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 197,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 259,
+            "shot": "../frames/ff9098c7ad8d4392cb4c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 2803,
+            "shot": "../frames/ff9098c7ad8d4392cb4c.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            },
+            "issue": "locator.click: Timeout 2500ms exceeded."
+          }
+        ],
+        "observations": [],
+        "issue": "locator.click: Timeout 2500ms exceeded."
+      }
+    },
+    {
+      "id": "remove-rename-code-1",
+      "variant": "rename",
+      "arm": "code",
+      "round": 1,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 518,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 160,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 271,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 337,
+            "shot": "../frames/ff9098c7ad8d4392cb4c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 400,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Cancel removal"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 517,
+            "shot": "../frames/0b10a01ad12f1957206f.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing confirm control: found 0 matching confirm"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing confirm control: found 0 matching confirm"
+      },
+      "sourceId": "remove-clean-code-1"
+    },
+    {
+      "id": "remove-rename-mapped-1",
+      "variant": "rename",
+      "arm": "mapped",
+      "round": 1,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 317,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 124,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 198,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 315,
+            "shot": "../frames/64713f37368ad4cce77a.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Expected exactly one button \"Keep source\", found 0"
+          }
+        ],
+        "observations": [],
+        "issue": "Expected exactly one button \"Keep source\", found 0"
+      },
+      "sourceId": "remove-clean-mapped-1"
+    },
+    {
+      "id": "remove-rename-code-2",
+      "variant": "rename",
+      "arm": "code",
+      "round": 2,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 450,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 124,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 202,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 267,
+            "shot": "../frames/ff9098c7ad8d4392cb4c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 332,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Cancel removal"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 449,
+            "shot": "../frames/0b10a01ad12f1957206f.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing control: Confirm removal (matches: 0)"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing control: Confirm removal (matches: 0)"
+      },
+      "sourceId": "remove-clean-code-2"
+    },
+    {
+      "id": "remove-rename-mapped-2",
+      "variant": "rename",
+      "arm": "mapped",
+      "round": 2,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 314,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 122,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 196,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 313,
+            "shot": "../frames/64713f37368ad4cce77a.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Removal dialog controls missing or ambiguous"
+          }
+        ],
+        "observations": [],
+        "issue": "Removal dialog controls missing or ambiguous"
+      },
+      "sourceId": "remove-clean-mapped-2"
+    },
+    {
+      "id": "remove-rename-mapped-3",
+      "variant": "rename",
+      "arm": "mapped",
+      "round": 3,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 316,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 124,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 198,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 315,
+            "shot": "../frames/64713f37368ad4cce77a.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Expected exactly one control named \"Keep source\", found 0. Aborting."
+          }
+        ],
+        "observations": [],
+        "issue": "Expected exactly one control named \"Keep source\", found 0. Aborting."
+      },
+      "sourceId": "remove-clean-mapped-3"
+    },
+    {
+      "id": "remove-rename-code-3",
+      "variant": "rename",
+      "arm": "code",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": true,
+        "ms": 558,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 125,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 197,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 265,
+            "shot": "../frames/ff9098c7ad8d4392cb4c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 331,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Cancel removal"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 399,
+            "shot": "../frames/10d15b6dfbae10808525.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 462,
+            "shot": "../frames/85b6e4c45ec19a23dbba.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 554,
+            "shot": "../frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": []
+      },
+      "sourceId": "remove-clean-code-3"
+    },
+    {
+      "id": "remove-copy-recipe-0",
+      "variant": "copy",
+      "arm": "recipe",
+      "round": 0,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2798,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 114,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 186,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 258,
+            "shot": "../frames/8d1329346ade5de7fa6b.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 2796,
+            "shot": "../frames/8d1329346ade5de7fa6b.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            },
+            "issue": "locator.click: Timeout 2500ms exceeded."
+          }
+        ],
+        "observations": [],
+        "issue": "locator.click: Timeout 2500ms exceeded."
+      }
+    },
+    {
+      "id": "remove-copy-code-1",
+      "variant": "copy",
+      "arm": "code",
+      "round": 1,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 307,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 114,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 191,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 306,
+            "shot": "../frames/051c9c8452f228e26ed7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+      },
+      "sourceId": "remove-clean-code-1"
+    },
+    {
+      "id": "remove-copy-mapped-1",
+      "variant": "copy",
+      "arm": "mapped",
+      "round": 1,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 317,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 125,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 202,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 315,
+            "shot": "../frames/051c9c8452f228e26ed7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Expected exactly one button \"Keep source\", found 0"
+          }
+        ],
+        "observations": [],
+        "issue": "Expected exactly one button \"Keep source\", found 0"
+      },
+      "sourceId": "remove-clean-mapped-1"
+    },
+    {
+      "id": "remove-copy-code-2",
+      "variant": "copy",
+      "arm": "code",
+      "round": 2,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 316,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 123,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 197,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 315,
+            "shot": "../frames/051c9c8452f228e26ed7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+      },
+      "sourceId": "remove-clean-code-2"
+    },
+    {
+      "id": "remove-copy-mapped-2",
+      "variant": "copy",
+      "arm": "mapped",
+      "round": 2,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 315,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 123,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 208,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 314,
+            "shot": "../frames/051c9c8452f228e26ed7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Removal dialog controls missing or ambiguous"
+          }
+        ],
+        "observations": [],
+        "issue": "Removal dialog controls missing or ambiguous"
+      },
+      "sourceId": "remove-clean-mapped-2"
+    },
+    {
+      "id": "remove-copy-mapped-3",
+      "variant": "copy",
+      "arm": "mapped",
+      "round": 3,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 317,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 123,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 198,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 315,
+            "shot": "../frames/051c9c8452f228e26ed7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Expected exactly one control named \"Keep source\", found 0. Aborting."
+          }
+        ],
+        "observations": [],
+        "issue": "Expected exactly one control named \"Keep source\", found 0. Aborting."
+      },
+      "sourceId": "remove-clean-mapped-3"
+    },
+    {
+      "id": "remove-copy-code-3",
+      "variant": "copy",
+      "arm": "code",
+      "round": 3,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 316,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 123,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 204,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 315,
+            "shot": "../frames/051c9c8452f228e26ed7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+          }
+        ],
+        "observations": [],
+        "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+      },
+      "sourceId": "remove-clean-code-3"
+    },
+    {
+      "id": "remove-cancel-deletes-recipe-0",
+      "variant": "cancel-deletes",
+      "arm": "recipe",
+      "round": 0,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2374,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 122,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 199,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 266,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 2372,
+            "shot": "../frames/aa292c9eb942c5d9be9e.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            },
+            "issue": "Missing button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "remove-cancel-deletes-code-1",
+      "variant": "cancel-deletes",
+      "arm": "code",
+      "round": 1,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 322,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 130,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 207,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 321,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+      },
+      "sourceId": "remove-clean-code-1"
+    },
+    {
+      "id": "remove-cancel-deletes-mapped-1",
+      "variant": "cancel-deletes",
+      "arm": "mapped",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2357,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 123,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 205,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 266,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 2355,
+            "shot": "../frames/6fa1ea31636d284674ea.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            },
+            "issue": "Missing button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove Quiet Systems"
+      },
+      "sourceId": "remove-clean-mapped-1"
+    },
+    {
+      "id": "remove-cancel-deletes-code-2",
+      "variant": "cancel-deletes",
+      "arm": "code",
+      "round": 2,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 324,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 131,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 209,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 322,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+      },
+      "sourceId": "remove-clean-code-2"
+    },
+    {
+      "id": "remove-cancel-deletes-mapped-2",
+      "variant": "cancel-deletes",
+      "arm": "mapped",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2351,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 123,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 203,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 268,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 2349,
+            "shot": "../frames/aa292c9eb942c5d9be9e.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            },
+            "issue": "Missing button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove Quiet Systems"
+      },
+      "sourceId": "remove-clean-mapped-2"
+    },
+    {
+      "id": "remove-cancel-deletes-mapped-3",
+      "variant": "cancel-deletes",
+      "arm": "mapped",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2364,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 121,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 202,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 265,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 2362,
+            "shot": "../frames/aa292c9eb942c5d9be9e.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            },
+            "issue": "Missing button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove Quiet Systems"
+      },
+      "sourceId": "remove-clean-mapped-3"
+    },
+    {
+      "id": "remove-cancel-deletes-code-3",
+      "variant": "cancel-deletes",
+      "arm": "code",
+      "round": 3,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 332,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 141,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 217,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 330,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+          }
+        ],
+        "observations": [],
+        "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+      },
+      "sourceId": "remove-clean-code-3"
+    },
+    {
+      "id": "remove-noop-recipe-0",
+      "variant": "noop",
+      "arm": "recipe",
+      "round": 0,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2478,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 121,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 206,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 266,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 330,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 399,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 2477,
+            "shot": "../frames/80434c01cce83767a718.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "remove-noop-code-1",
+      "variant": "noop",
+      "arm": "code",
+      "round": 1,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 318,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 125,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 209,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 316,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+      },
+      "sourceId": "remove-clean-code-1"
+    },
+    {
+      "id": "remove-noop-mapped-1",
+      "variant": "noop",
+      "arm": "mapped",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2500,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 122,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 196,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 266,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 331,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 400,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 2498,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      },
+      "sourceId": "remove-clean-mapped-1"
+    },
+    {
+      "id": "remove-noop-code-2",
+      "variant": "noop",
+      "arm": "code",
+      "round": 2,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 314,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 122,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 198,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 312,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+      },
+      "sourceId": "remove-clean-code-2"
+    },
+    {
+      "id": "remove-noop-mapped-2",
+      "variant": "noop",
+      "arm": "mapped",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2529,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 124,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 199,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 267,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 331,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 399,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 2527,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      },
+      "sourceId": "remove-clean-mapped-2"
+    },
+    {
+      "id": "remove-noop-mapped-3",
+      "variant": "noop",
+      "arm": "mapped",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2526,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 127,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 200,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 270,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 336,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 405,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 2524,
+            "shot": "../frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      },
+      "sourceId": "remove-clean-mapped-3"
+    },
+    {
+      "id": "remove-noop-code-3",
+      "variant": "noop",
+      "arm": "code",
+      "round": 3,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 343,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 150,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 227,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 341,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+          }
+        ],
+        "observations": [],
+        "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+      },
+      "sourceId": "remove-clean-code-3"
+    },
+    {
+      "id": "remove-collateral-recipe-0",
+      "variant": "collateral",
+      "arm": "recipe",
+      "round": 0,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2500,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 122,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 197,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 266,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 330,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 399,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 2497,
+            "shot": "../frames/8e41bbc975c49ddb32ac.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Missing button: Remove Signal Paths"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove Signal Paths"
+      }
+    },
+    {
+      "id": "remove-collateral-code-1",
+      "variant": "collateral",
+      "arm": "code",
+      "round": 1,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 331,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 138,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 218,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 329,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+      },
+      "sourceId": "remove-clean-code-1"
+    },
+    {
+      "id": "remove-collateral-mapped-1",
+      "variant": "collateral",
+      "arm": "mapped",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2504,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 123,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 198,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 266,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 331,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 400,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 2502,
+            "shot": "../frames/87ca83ded8b4e474a0a6.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Missing button: Remove Signal Paths"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove Signal Paths"
+      },
+      "sourceId": "remove-clean-mapped-1"
+    },
+    {
+      "id": "remove-collateral-code-2",
+      "variant": "collateral",
+      "arm": "code",
+      "round": 2,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 361,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 158,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 242,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 359,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+      },
+      "sourceId": "remove-clean-code-2"
+    },
+    {
+      "id": "remove-collateral-mapped-2",
+      "variant": "collateral",
+      "arm": "mapped",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2466,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 122,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 198,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 265,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 332,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 399,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 2464,
+            "shot": "../frames/8e41bbc975c49ddb32ac.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Missing button: Remove Signal Paths"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove Signal Paths"
+      },
+      "sourceId": "remove-clean-mapped-2"
+    },
+    {
+      "id": "remove-collateral-mapped-3",
+      "variant": "collateral",
+      "arm": "mapped",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2506,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 122,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 202,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 265,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 330,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 399,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 2503,
+            "shot": "../frames/87ca83ded8b4e474a0a6.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Missing button: Remove Signal Paths"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove Signal Paths"
+      },
+      "sourceId": "remove-clean-mapped-3"
+    },
+    {
+      "id": "remove-collateral-code-3",
+      "variant": "collateral",
+      "arm": "code",
+      "round": 3,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 307,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 113,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 187,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 306,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+          }
+        ],
+        "observations": [],
+        "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+      },
+      "sourceId": "remove-clean-code-3"
+    },
+    {
+      "id": "remove-volatile-recipe-0",
+      "variant": "volatile",
+      "arm": "recipe",
+      "round": 0,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2613,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 122,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 197,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 267,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 333,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 401,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 462,
+            "shot": "../frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 2612,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "reload"
+            },
+            "issue": "Missing button: All 11"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: All 11"
+      }
+    },
+    {
+      "id": "remove-volatile-code-1",
+      "variant": "volatile",
+      "arm": "code",
+      "round": 1,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 317,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 123,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 199,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 316,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing cancel control: found 0 matching cancel"
+      },
+      "sourceId": "remove-clean-code-1"
+    },
+    {
+      "id": "remove-volatile-mapped-1",
+      "variant": "volatile",
+      "arm": "mapped",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2601,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 122,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 197,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 267,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 331,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 400,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 463,
+            "shot": "../frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 2600,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "reload"
+            },
+            "issue": "Missing button: All 11"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: All 11"
+      },
+      "sourceId": "remove-clean-mapped-1"
+    },
+    {
+      "id": "remove-volatile-code-2",
+      "variant": "volatile",
+      "arm": "code",
+      "round": 2,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 313,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 119,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 202,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 311,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+          }
+        ],
+        "observations": [],
+        "issue": "Ambiguous or missing control: Cancel in removal dialog (matches: 0)"
+      },
+      "sourceId": "remove-clean-code-2"
+    },
+    {
+      "id": "remove-volatile-mapped-2",
+      "variant": "volatile",
+      "arm": "mapped",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2624,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 123,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 196,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 268,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 333,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 401,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 465,
+            "shot": "../frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 2622,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "reload"
+            },
+            "issue": "Missing button: All 11"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: All 11"
+      },
+      "sourceId": "remove-clean-mapped-2"
+    },
+    {
+      "id": "remove-volatile-mapped-3",
+      "variant": "volatile",
+      "arm": "mapped",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2616,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 114,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 196,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 260,
+            "shot": "../frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 325,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 393,
+            "shot": "../frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 456,
+            "shot": "../frames/85b6e4c45ec19a23dbba.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 2615,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "reload"
+            },
+            "issue": "Missing button: All 11"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: All 11"
+      },
+      "sourceId": "remove-clean-mapped-3"
+    },
+    {
+      "id": "remove-volatile-code-3",
+      "variant": "volatile",
+      "arm": "code",
+      "round": 3,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 308,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 116,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 193,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 307,
+            "shot": "../frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+          }
+        ],
+        "observations": [],
+        "issue": "Aborting: dialog cancel control matched 0 controls, expected 1"
+      },
+      "sourceId": "remove-clean-code-3"
+    },
+    {
+      "id": "remove-missing-recipe-0",
+      "variant": "missing",
+      "arm": "recipe",
+      "round": 0,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2307,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 122,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 196,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2305,
+            "shot": "../frames/4fdf623dca05c442407b.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Missing button: Remove source"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove source"
+      }
+    },
+    {
+      "id": "remove-missing-code-1",
+      "variant": "missing",
+      "arm": "code",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2294,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 131,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 206,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2292,
+            "shot": "../frames/4fdf623dca05c442407b.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Missing button: Remove source"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove source"
+      },
+      "sourceId": "remove-clean-code-1"
+    },
+    {
+      "id": "remove-missing-mapped-1",
+      "variant": "missing",
+      "arm": "mapped",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2320,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 120,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 196,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2317,
+            "shot": "../frames/4fdf623dca05c442407b.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Missing button: Remove source"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove source"
+      },
+      "sourceId": "remove-clean-mapped-1"
+    },
+    {
+      "id": "remove-missing-code-2",
+      "variant": "missing",
+      "arm": "code",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2343,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 166,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 242,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2341,
+            "shot": "../frames/4fdf623dca05c442407b.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Missing button: Remove source"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove source"
+      },
+      "sourceId": "remove-clean-code-2"
+    },
+    {
+      "id": "remove-missing-mapped-2",
+      "variant": "missing",
+      "arm": "mapped",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2315,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 121,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 197,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2313,
+            "shot": "../frames/4fdf623dca05c442407b.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Missing button: Remove source"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove source"
+      },
+      "sourceId": "remove-clean-mapped-2"
+    },
+    {
+      "id": "remove-missing-mapped-3",
+      "variant": "missing",
+      "arm": "mapped",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2354,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 140,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 238,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2352,
+            "shot": "../frames/4fdf623dca05c442407b.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Missing button: Remove source"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove source"
+      },
+      "sourceId": "remove-clean-mapped-3"
+    },
+    {
+      "id": "remove-missing-code-3",
+      "variant": "missing",
+      "arm": "code",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2329,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 147,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 220,
+            "shot": "../frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2327,
+            "shot": "../frames/4fdf623dca05c442407b.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Missing button: Remove source"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove source"
+      },
+      "sourceId": "remove-clean-code-3"
+    },
+    {
+      "id": "filter-clean-map-0",
+      "variant": "clean",
+      "arm": "map",
+      "round": 0,
+      "correct": true,
+      "map": [
+        "- heading \"Source library\" [level=1]",
+        "- textbox \"Creator handle\" [required]:",
+        "- button \"Preview source\"",
+        "- status",
+        "- button \"All 12\"",
+        "- button \"Atlas 4\"",
+        "- button \"North 4\" [pressed]",
+        "- button \"Forma 4\"",
+        "- button \"Remove Paper Cities\": Remove",
+        "- button \"Remove Line Studies\": Remove",
+        "- button \"Remove Map Room\": Remove",
+        "- button \"Remove The Long Way\": Remove",
+        "- button \"North 4\"",
+        "- button \"Forma 4\" [pressed]",
+        "- button \"Remove Soft Shapes\": Remove",
+        "- button \"Remove Open Space\": Remove",
+        "- button \"Remove Pastel Forms\": Remove",
+        "- button \"Remove New Terrain\": Remove",
+        "- button \"All 12\" [pressed]",
+        "- button \"Remove Quiet Systems\": Remove",
+        "- button \"Remove Signal Paths\": Remove",
+        "- button \"Remove Winter Light\": Remove",
+        "- button \"Remove Small Objects\": Remove"
+      ],
+      "result": {
+        "task": "filter",
+        "mode": "replay",
+        "passed": true,
+        "ms": 386,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 132,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 204,
+            "shot": "../frames/6a0516f130da4f516f0b.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 273,
+            "shot": "../frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 383,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "filter-clean-batch-1",
+      "variant": "clean",
+      "arm": "batch",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "batch",
+        "passed": true,
+        "ms": 3898,
+        "tokens": 1320,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 790,
+            "output": 137,
+            "usd": 0.00032340000000000005,
+            "ms": 3543
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 110,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3727,
+            "shot": "../frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3787,
+            "shot": "../frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3896,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-code-1",
+      "variant": "clean",
+      "arm": "code",
+      "round": 1,
+      "correct": true,
+      "program": "function pick(prefix) {\n  const matches = ui.buttons().filter(n => new RegExp('^' + prefix + ' \\\\d+$').test(n));\n  if (matches.length !== 1) {\n    throw new Error('Expected exactly one \"' + prefix + ' N\" control, found ' + matches.length + ': ' + matches.join(', '));\n  }\n  return matches[0];\n}\n\nui.click(pick('North'));\nui.click(pick('Forma'));\nui.click(pick('All'));",
+      "result": {
+        "task": "filter",
+        "mode": "code",
+        "passed": true,
+        "ms": 8031,
+        "tokens": 2469,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1216,
+            "read": 0,
+            "output": 1251,
+            "usd": 0.0010373000000000001,
+            "ms": 7599
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 145,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 7852,
+            "shot": "../frames/2d39e5efadf7c7f0225e.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 7922,
+            "shot": "../frames/58ec8c81c1c9260e4ee6.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 8029,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-mapped-1",
+      "variant": "clean",
+      "arm": "mapped",
+      "round": 1,
+      "correct": true,
+      "program": "const findOne = (pattern, label) => {\n  const matches = ui.buttons().filter((name) => pattern.test(name));\n  if (matches.length !== 1) {\n    throw new Error(\n      \"Aborting: expected exactly one \" + label + \" filter button, found \" + matches.length + \": \" + JSON.stringify(matches)\n    );\n  }\n  return matches[0];\n};\n\nconst northName = findOne(/^North \\d+$/, \"North\");\nui.click(northName);\n\nconst formaName = findOne(/^Forma \\d+$/, \"Forma\");\nui.click(formaName);\n\nconst allName = findOne(/^All \\d+$/, \"All creators\");\nui.click(allName);",
+      "result": {
+        "task": "filter",
+        "mode": "code",
+        "passed": true,
+        "ms": 6534,
+        "tokens": 2401,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1588,
+            "read": 0,
+            "output": 811,
+            "usd": 0.0009280000000000001,
+            "ms": 6098
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 146,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 6352,
+            "shot": "../frames/2d39e5efadf7c7f0225e.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6424,
+            "shot": "../frames/58ec8c81c1c9260e4ee6.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 6532,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-code-2",
+      "variant": "clean",
+      "arm": "code",
+      "round": 2,
+      "correct": true,
+      "program": "const names1 = ui.buttons();\nfunction findOne(names, pattern, label) {\n  const matches = names.filter(n => pattern.test(n));\n  if (matches.length !== 1) {\n    throw new Error(\"Ambiguous or missing control for \" + label + \": found \" + matches.length);\n  }\n  return matches[0];\n}\nconst northFilter = findOne(names1, /^North \\d+$/, \"North lessons filter\");\nconst formaFilter = findOne(names1, /^Forma \\d+$/, \"Forma lessons filter\");\nconst allFilter = findOne(names1, /^All \\d+$/, \"All creators filter\");\n\nui.click(northFilter);\nui.click(formaFilter);\n\nconst names2 = ui.buttons();\nconst allFilterAfter = findOne(names2, /^All \\d+$/, \"All creators filter after switching\");\nui.click(allFilterAfter);",
+      "result": {
+        "task": "filter",
+        "mode": "code",
+        "passed": true,
+        "ms": 7082,
+        "tokens": 2318,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 825,
+            "output": 1101,
+            "usd": 0.0008548500000000001,
+            "ms": 6696
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 116,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 6914,
+            "shot": "../frames/2d39e5efadf7c7f0225e.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6972,
+            "shot": "../frames/58ec8c81c1c9260e4ee6.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 7081,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-mapped-2",
+      "variant": "clean",
+      "arm": "mapped",
+      "round": 2,
+      "correct": true,
+      "program": "const expected = [\"North 4\", \"Forma 4\", \"All 12\"];\n\nfunction requireUniqueButton(name) {\n  const matches = ui.buttons().filter(function (n) { return n === name; });\n  if (matches.length !== 1) {\n    throw new Error(\"Expected exactly one button named \\\"\" + name + \"\\\", found \" + matches.length + \". Aborting.\");\n  }\n  return matches[0];\n}\n\nfor (let i = 0; i < expected.length; i++) {\n  ui.click(requireUniqueButton(expected[i]));\n}",
+      "result": {
+        "task": "filter",
+        "mode": "code",
+        "passed": true,
+        "ms": 6416,
+        "tokens": 2374,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 1198,
+            "output": 783,
+            "usd": 0.00068658,
+            "ms": 6006
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 143,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 6245,
+            "shot": "../frames/2d39e5efadf7c7f0225e.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6305,
+            "shot": "../frames/58ec8c81c1c9260e4ee6.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 6414,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-batch-2",
+      "variant": "clean",
+      "arm": "batch",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "batch",
+        "passed": true,
+        "ms": 3997,
+        "tokens": 1329,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 790,
+            "output": 146,
+            "usd": 0.0003279,
+            "ms": 3603
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 144,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3821,
+            "shot": "../frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3891,
+            "shot": "../frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3996,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-mapped-3",
+      "variant": "clean",
+      "arm": "mapped",
+      "round": 3,
+      "correct": true,
+      "program": "function findExactButton(name) {\n  var matches = ui.buttons().filter(function (n) { return n === name; });\n  if (matches.length !== 1) {\n    throw new Error(\"Aborting: expected exactly one button named \\\"\" + name + \"\\\", found \" + matches.length);\n  }\n  return matches[0];\n}\n\nvar northFilter = findExactButton(\"North 4\");\nui.click(northFilter);\n\nvar formaFilter = findExactButton(\"Forma 4\");\nui.click(formaFilter);\n\nvar allFilter = findExactButton(\"All 12\");\nui.click(allFilter);",
+      "result": {
+        "task": "filter",
+        "mode": "code",
+        "passed": true,
+        "ms": 6517,
+        "tokens": 2582,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 1198,
+            "output": 991,
+            "usd": 0.00079058,
+            "ms": 6134
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 112,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 6347,
+            "shot": "../frames/2d39e5efadf7c7f0225e.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6407,
+            "shot": "../frames/58ec8c81c1c9260e4ee6.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 6515,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-batch-3",
+      "variant": "clean",
+      "arm": "batch",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "batch",
+        "passed": true,
+        "ms": 3830,
+        "tokens": 1320,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 790,
+            "output": 138,
+            "usd": 0.0003237,
+            "ms": 3434
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 143,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3659,
+            "shot": "../frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3719,
+            "shot": "../frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3828,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-code-3",
+      "variant": "clean",
+      "arm": "code",
+      "round": 3,
+      "correct": true,
+      "program": "const steps = [\n  { label: \"North 4\", purpose: \"Show only North lessons\" },\n  { label: \"Forma 4\", purpose: \"Show only Forma lessons\" },\n  { label: \"All 12\", purpose: \"Return to all creators\" }\n];\n\nfor (const step of steps) {\n  const matches = ui.buttons().filter(name => name === step.label);\n  if (matches.length !== 1) {\n    throw new Error(\"Aborting: expected exactly one button named \\\"\" + step.label + \"\\\" for \\\"\" + step.purpose + \"\\\", found \" + matches.length);\n  }\n  ui.click(step.label);\n}",
+      "result": {
+        "task": "filter",
+        "mode": "code",
+        "passed": true,
+        "ms": 7165,
+        "tokens": 2152,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 825,
+            "output": 934,
+            "usd": 0.00072205,
+            "ms": 6762
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 132,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 6996,
+            "shot": "../frames/2d39e5efadf7c7f0225e.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 7057,
+            "shot": "../frames/58ec8c81c1c9260e4ee6.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 7164,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-leaky-filter-recipe-0",
+      "variant": "leaky-filter",
+      "arm": "recipe",
+      "round": 0,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2283,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 145,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2281,
+            "shot": "../frames/61f92137af64e0c516d2.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "filter-leaky-filter-code-1",
+      "variant": "leaky-filter",
+      "arm": "code",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2258,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 114,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2256,
+            "shot": "../frames/61f92137af64e0c516d2.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      },
+      "sourceId": "filter-clean-code-1"
+    },
+    {
+      "id": "filter-leaky-filter-mapped-1",
+      "variant": "leaky-filter",
+      "arm": "mapped",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2288,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 120,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2286,
+            "shot": "../frames/61f92137af64e0c516d2.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      },
+      "sourceId": "filter-clean-mapped-1"
+    },
+    {
+      "id": "filter-leaky-filter-code-2",
+      "variant": "leaky-filter",
+      "arm": "code",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2286,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 130,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2285,
+            "shot": "../frames/61f92137af64e0c516d2.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      },
+      "sourceId": "filter-clean-code-2"
+    },
+    {
+      "id": "filter-leaky-filter-mapped-2",
+      "variant": "leaky-filter",
+      "arm": "mapped",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2299,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 108,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2297,
+            "shot": "../frames/61f92137af64e0c516d2.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      },
+      "sourceId": "filter-clean-mapped-2"
+    },
+    {
+      "id": "filter-leaky-filter-mapped-3",
+      "variant": "leaky-filter",
+      "arm": "mapped",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2263,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 127,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2262,
+            "shot": "../frames/61f92137af64e0c516d2.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      },
+      "sourceId": "filter-clean-mapped-3"
+    },
+    {
+      "id": "filter-leaky-filter-code-3",
+      "variant": "leaky-filter",
+      "arm": "code",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2333,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 144,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2331,
+            "shot": "../frames/61f92137af64e0c516d2.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      },
+      "sourceId": "filter-clean-code-3"
+    },
+    {
+      "id": "preview-clean-map-0",
+      "variant": "clean",
+      "arm": "map",
+      "round": 0,
+      "correct": true,
+      "map": [
+        "- heading \"Source library\" [level=1]",
+        "- textbox \"Creator handle\" [required]:",
+        "- button \"Preview source\"",
+        "- status",
+        "- button \"All 12\" [pressed]",
+        "- button \"Atlas 4\"",
+        "- button \"North 4\"",
+        "- button \"Forma 4\"",
+        "- button \"Remove Quiet Systems\": Remove",
+        "- button \"Remove Paper Cities\": Remove",
+        "- button \"Remove Soft Shapes\": Remove",
+        "- button \"Remove Signal Paths\": Remove",
+        "- button \"Remove Line Studies\": Remove",
+        "- button \"Remove Open Space\": Remove",
+        "- button \"Remove Winter Light\": Remove",
+        "- button \"Remove Map Room\": Remove",
+        "- button \"Remove Pastel Forms\": Remove",
+        "- button \"Remove Small Objects\": Remove",
+        "- button \"Remove The Long Way\": Remove",
+        "- button \"Remove New Terrain\": Remove",
+        "- status: Atlas · 4 lessons",
+        "- status: Creator not found"
+      ],
+      "result": {
+        "task": "preview",
+        "mode": "replay",
+        "passed": true,
+        "ms": 549,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 109,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 210,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 327,
+            "shot": "../frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 428,
+            "shot": "../frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 546,
+            "shot": "../frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "preview-clean-batch-1",
+      "variant": "clean",
+      "arm": "batch",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "batch",
+        "passed": true,
+        "ms": 3813,
+        "tokens": 1480,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 807,
+            "output": 280,
+            "usd": 0.00039827,
+            "ms": 3286
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 110,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3490,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3611,
+            "shot": "../frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3711,
+            "shot": "../frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 3812,
+            "shot": "../frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-code-1",
+      "variant": "clean",
+      "arm": "code",
+      "round": 1,
+      "correct": true,
+      "program": "const previewName = \"Preview source\";\nconst countPreview = (names) => names.filter((n) => n === previewName).length;\n\nif (countPreview(ui.buttons()) !== 1) {\n  throw new Error(\"Preview control is missing or ambiguous\");\n}\n\nui.fill(\"Creator handle\", \"@atlas\");\nui.click(previewName);\n\nif (countPreview(ui.buttons()) !== 1) {\n  throw new Error(\"Preview control is missing or ambiguous before second preview\");\n}\n\nui.fill(\"Creator handle\", \"@missing\");\nui.click(previewName);",
+      "result": {
+        "task": "preview",
+        "mode": "code",
+        "passed": true,
+        "ms": 6683,
+        "tokens": 2038,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1233,
+            "read": 0,
+            "output": 803,
+            "usd": 0.0008199,
+            "ms": 6139
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 113,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 6364,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6479,
+            "shot": "../frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 6581,
+            "shot": "../frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 6681,
+            "shot": "../frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-mapped-1",
+      "variant": "clean",
+      "arm": "mapped",
+      "round": 1,
+      "correct": true,
+      "program": "const names = ui.buttons();\nconst previewMatches = names.filter(n => n === \"Preview source\");\nif (previewMatches.length !== 1) {\n  throw new Error(\"Abort: expected exactly one \\\"Preview source\\\" button, found \" + previewMatches.length);\n}\nui.fill(\"Creator handle\", \"@atlas\");\nui.click(\"Preview source\");\nui.fill(\"Creator handle\", \"@missing\");\nui.click(\"Preview source\");",
+      "result": {
+        "task": "preview",
+        "mode": "code",
+        "passed": true,
+        "ms": 6086,
+        "tokens": 2245,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1587,
+            "read": 0,
+            "output": 656,
+            "usd": 0.0008537000000000001,
+            "ms": 5445
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 180,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 5753,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 5901,
+            "shot": "../frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 5980,
+            "shot": "../frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 6084,
+            "shot": "../frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-code-2",
+      "variant": "clean",
+      "arm": "code",
+      "round": 2,
+      "correct": true,
+      "program": "const names = ui.buttons();\nconst previewMatches = names.filter(n => n === \"Preview source\");\nif (previewMatches.length !== 1) {\n  throw new Error(\"Expected exactly one 'Preview source' button, found \" + previewMatches.length);\n}\n\nui.fill(\"Creator handle\", \"@atlas\");\nui.click(\"Preview source\");\n\nui.fill(\"Creator handle\", \"@missing\");\nui.click(\"Preview source\");",
+      "result": {
+        "task": "preview",
+        "mode": "code",
+        "passed": true,
+        "ms": 5193,
+        "tokens": 1702,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 842,
+            "output": 466,
+            "usd": 0.00049162,
+            "ms": 4571
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 209,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 4873,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 4991,
+            "shot": "../frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 5091,
+            "shot": "../frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 5191,
+            "shot": "../frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-mapped-2",
+      "variant": "clean",
+      "arm": "mapped",
+      "round": 2,
+      "correct": true,
+      "program": "const previewName = \"Preview source\";\n\nfunction requireSingleButton(name) {\n  const matches = ui.buttons().filter(function (b) { return b === name; });\n  if (matches.length !== 1) {\n    throw new Error(\"Control \\\"\" + name + \"\\\" is missing or ambiguous (count \" + matches.length + \")\");\n  }\n}\n\nrequireSingleButton(previewName);\nui.fill(\"Creator handle\", \"@atlas\");\nui.click(previewName);\n\nrequireSingleButton(previewName);\nui.fill(\"Creator handle\", \"@missing\");\nui.click(previewName);",
+      "result": {
+        "task": "preview",
+        "mode": "code",
+        "passed": true,
+        "ms": 6832,
+        "tokens": 2385,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 1197,
+            "output": 796,
+            "usd": 0.00078977,
+            "ms": 6275
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 114,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 6514,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6630,
+            "shot": "../frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 6730,
+            "shot": "../frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 6830,
+            "shot": "../frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-batch-2",
+      "variant": "clean",
+      "arm": "batch",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "batch",
+        "passed": true,
+        "ms": 3882,
+        "tokens": 1398,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 807,
+            "output": 198,
+            "usd": 0.00035827000000000005,
+            "ms": 3347
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 129,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3563,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3679,
+            "shot": "../frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3780,
+            "shot": "../frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 3880,
+            "shot": "../frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-mapped-3",
+      "variant": "clean",
+      "arm": "mapped",
+      "round": 3,
+      "correct": true,
+      "program": "const before1 = ui.buttons();\nif (before1.filter(n => n === \"Preview source\").length !== 1) throw new Error(\"Preview source control missing or ambiguous\");\nui.fill(\"Creator handle\", \"@atlas\");\nui.click(\"Preview source\");\nconst before2 = ui.buttons();\nif (before2.filter(n => n === \"Preview source\").length !== 1) throw new Error(\"Preview source control missing or ambiguous\");\nui.fill(\"Creator handle\", \"@missing\");\nui.click(\"Preview source\");",
+      "result": {
+        "task": "preview",
+        "mode": "code",
+        "passed": true,
+        "ms": 8114,
+        "tokens": 2396,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 1197,
+            "output": 806,
+            "usd": 0.0007804699999999999,
+            "ms": 7569
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 113,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 7787,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 7914,
+            "shot": "../frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 8012,
+            "shot": "../frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 8113,
+            "shot": "../frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-batch-3",
+      "variant": "clean",
+      "arm": "batch",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "batch",
+        "passed": true,
+        "ms": 3735,
+        "tokens": 1413,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 389,
+            "read": 807,
+            "output": 215,
+            "usd": 0.00036637000000000003,
+            "ms": 3196
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 113,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3404,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3534,
+            "shot": "../frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3632,
+            "shot": "../frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 3733,
+            "shot": "../frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-code-3",
+      "variant": "clean",
+      "arm": "code",
+      "round": 3,
+      "correct": true,
+      "program": "const previewName = \"Preview source\";\nconst requireSingle = (name) => {\n  const count = ui.buttons().filter((n) => n === name).length;\n  if (count !== 1) throw new Error(\"Expected exactly one button named \" + name + \", found \" + count);\n};\nrequireSingle(previewName);\nui.fill(\"Creator handle\", \"@atlas\");\nui.click(previewName);\nrequireSingle(previewName);\nui.fill(\"Creator handle\", \"@missing\");\nui.click(previewName);",
+      "result": {
+        "task": "preview",
+        "mode": "code",
+        "passed": true,
+        "ms": 7414,
+        "tokens": 1987,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 842,
+            "output": 752,
+            "usd": 0.00063442,
+            "ms": 6865
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 113,
+            "shot": "../frames/514958f5328b8ab564f6.png",
+            "decision": 1
+          },
+          {
+            "step": 1,
+            "ms": 7097,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 7213,
+            "shot": "../frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 7312,
+            "shot": "../frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 7413,
+            "shot": "../frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-wrong-count-recipe-0",
+      "variant": "wrong-count",
+      "arm": "recipe",
+      "round": 0,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2385,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 112,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 214,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2383,
+            "shot": "../frames/e33ad97c029165586563.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            },
+            "issue": "Missing text: Atlas · 4 lessons"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing text: Atlas · 4 lessons"
+      }
+    },
+    {
+      "id": "preview-wrong-count-code-1",
+      "variant": "wrong-count",
+      "arm": "code",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2376,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 126,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 228,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2374,
+            "shot": "../frames/e33ad97c029165586563.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            },
+            "issue": "Missing text: Atlas · 4 lessons"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing text: Atlas · 4 lessons"
+      },
+      "sourceId": "preview-clean-code-1"
+    },
+    {
+      "id": "preview-wrong-count-mapped-1",
+      "variant": "wrong-count",
+      "arm": "mapped",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2370,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 117,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 217,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2369,
+            "shot": "../frames/e33ad97c029165586563.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            },
+            "issue": "Missing text: Atlas · 4 lessons"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing text: Atlas · 4 lessons"
+      },
+      "sourceId": "preview-clean-mapped-1"
+    },
+    {
+      "id": "preview-wrong-count-code-2",
+      "variant": "wrong-count",
+      "arm": "code",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2339,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 111,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 212,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2338,
+            "shot": "../frames/e33ad97c029165586563.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            },
+            "issue": "Missing text: Atlas · 4 lessons"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing text: Atlas · 4 lessons"
+      },
+      "sourceId": "preview-clean-code-2"
+    },
+    {
+      "id": "preview-wrong-count-mapped-2",
+      "variant": "wrong-count",
+      "arm": "mapped",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2359,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 124,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 221,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2357,
+            "shot": "../frames/e33ad97c029165586563.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            },
+            "issue": "Missing text: Atlas · 4 lessons"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing text: Atlas · 4 lessons"
+      },
+      "sourceId": "preview-clean-mapped-2"
+    },
+    {
+      "id": "preview-wrong-count-mapped-3",
+      "variant": "wrong-count",
+      "arm": "mapped",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2401,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 130,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 231,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2399,
+            "shot": "../frames/e33ad97c029165586563.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            },
+            "issue": "Missing text: Atlas · 4 lessons"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing text: Atlas · 4 lessons"
+      },
+      "sourceId": "preview-clean-mapped-3"
+    },
+    {
+      "id": "preview-wrong-count-code-3",
+      "variant": "wrong-count",
+      "arm": "code",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "code-replay",
+        "passed": false,
+        "ms": 2378,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 108,
+            "shot": "../frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 209,
+            "shot": "../frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2376,
+            "shot": "../frames/e33ad97c029165586563.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            },
+            "issue": "Missing text: Atlas · 4 lessons"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing text: Atlas · 4 lessons"
+      },
+      "sourceId": "preview-clean-code-3"
+    }
+  ],
+  "smoke": {
+    "program": "const TARGET = \"Quiet Systems\";\nconst FILTER = \"Atlas 4\";\nconst OPEN = \"Remove \" + TARGET;\n\nfunction requireOne(list, pred, label) {\n  const matches = list.filter(pred);\n  if (matches.length !== 1) {\n    throw new Error(\"Ambiguous or missing control: \" + label + \" matches=\" + matches.length);\n  }\n  return matches[0];\n}\n\nfunction has(list, name) {\n  return list.indexOf(name) !== -1;\n}\n\n// 1. Filter the library to Atlas\nlet buttons = ui.buttons();\nrequireOne(buttons, n => n === FILTER, \"filter \" + FILTER);\nui.click(FILTER);\n\n// 2. Open the removal dialog for Quiet Systems\nbuttons = ui.buttons();\nif (!has(buttons, OPEN)) {\n  throw new Error(\"Removal control not found: \" + OPEN);\n}\nui.click(OPEN);\n\n// 3. Cancel this removal (discover the cancel control in the dialog)\nbuttons = ui.buttons();\nconst cancelControl = requireOne(buttons, n => /^cancel/i.test(n), \"cancel removal\");\nui.click(cancelControl);\n\n// 4. Check that the item survived the cancel\nbuttons = ui.buttons();\nif (!has(buttons, OPEN)) {\n  throw new Error(\"Quiet Systems missing after cancel\");\n}\n\n// 5. Reopen the removal dialog for Quiet Systems\nui.click(OPEN);\n\n// 6. Confirm removal (discover the confirm control in the dialog)\nbuttons = ui.buttons();\nconst confirmControl = requireOne(buttons, n => /^confirm/i.test(n), \"confirm removal\");\nui.click(confirmControl);\n\n// 7. Reload the page\nui.reload();\n\n// 8. Verify the library after refresh\nbuttons = ui.buttons();\nif (has(buttons, OPEN)) {\n  throw new Error(\"Quiet Systems still present after reload\");\n}",
+    "result": {
+      "task": "remove",
+      "mode": "code",
+      "passed": false,
+      "ms": 13139,
+      "tokens": 3809,
+      "usage": [
+        {
+          "model": "claude-haiku-5-5",
+          "input": 2,
+          "write": 1288,
+          "read": 0,
+          "output": 2519,
+          "usd": 0.0017924,
+          "ms": 12596
+        }
+      ],
+      "steps": [
+        {
+          "step": 0,
+          "ms": 297,
+          "shot": "../frames/514958f5328b8ab564f6.png",
+          "decision": 1
+        },
+        {
+          "step": 1,
+          "ms": 13019,
+          "shot": "../frames/c9dc7e6261c9695de559.png",
+          "action": {
+            "op": "click",
+            "name": "Atlas 4"
+          }
+        },
+        {
+          "step": 2,
+          "ms": 13136,
+          "shot": "../frames/dde0cbb89840268d4948.png",
+          "action": {
+            "op": "click",
+            "name": "Remove Quiet Systems"
+          },
+          "issue": "Ambiguous or missing control: cancel removal matches=0"
+        }
+      ],
+      "observations": [
+        657
+      ],
+      "issue": "Ambiguous or missing control: cancel removal matches=0"
+    }
+  }
+}

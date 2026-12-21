@@ -1,0 +1,1756 @@
+{
+  "rounds": 3,
+  "questions": {
+    "lookup": "Did run 50704504226 fail? Return {\"id\":number,\"conclusion\":string}.",
+    "priorities": "Which failed job name occurs most often, and which accounts for the most total failed job seconds? Group by exact name. Break ties by name ascending. For both winners include number of failed jobs and summed seconds. Return {\"byCount\":{\"name\":string,\"count\":number,\"seconds\":number},\"byTime\":{\"name\":string,\"count\":number,\"seconds\":number}}.",
+    "triage": "Where should we start investigating repeated failures? Group runs by workflowId. Count only success or failure as attempts. Include workflows with at least 4 attempts and at least one failed run. Sum failed job seconds for each workflow by joining job runId to run id. Count a failed run once even if several jobs failed. Return [{\"workflowId\":number,\"attempts\":number,\"failures\":number,\"failedJobSeconds\":number}] sorted by failedJobSeconds descending then workflowId ascending.",
+    "latency": "Which 3 workflows have the slowest p95 among successful runs? Group by workflowId, use only successes, require at least 4 successes. Compute p50 and p95 from run seconds using nearest rank (sorted ascending, 1-based index ceil(p*n)). Return [{\"workflowId\":number,\"successes\":number,\"p50\":number,\"p95\":number}] sorted by p95 descending then workflowId ascending, at most 3."
+  },
+  "expected": {
+    "lookup": {
+      "id": 50704504226,
+      "conclusion": "failure"
+    },
+    "priorities": {
+      "byCount": {
+        "name": "merge-reports",
+        "count": 12,
+        "seconds": 283
+      },
+      "byTime": {
+        "name": "Android - ubuntu-large",
+        "count": 4,
+        "seconds": 12180
+      }
+    },
+    "triage": [
+      {
+        "workflowId": 441570234,
+        "attempts": 4,
+        "failures": 4,
+        "failedJobSeconds": 12180
+      },
+      {
+        "workflowId": 441308228,
+        "attempts": 4,
+        "failures": 4,
+        "failedJobSeconds": 3650
+      },
+      {
+        "workflowId": 441570248,
+        "attempts": 38,
+        "failures": 12,
+        "failedJobSeconds": 283
+      }
+    ],
+    "latency": [
+      {
+        "workflowId": 441308218,
+        "successes": 4,
+        "p50": 1816,
+        "p95": 2024
+      },
+      {
+        "workflowId": 402102528,
+        "successes": 4,
+        "p50": 434,
+        "p95": 469
+      },
+      {
+        "workflowId": 441570245,
+        "successes": 10,
+        "p50": 224,
+        "p95": 270
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "lookup-direct-1",
+      "mode": "direct",
+      "kind": "lookup",
+      "round": 1,
+      "correct": true,
+      "answer": {
+        "id": 50704504226,
+        "conclusion": "failure"
+      },
+      "calls": [
+        {
+          "tool": "runs",
+          "args": {
+            "id": 50704504226
+          },
+          "chars": 79,
+          "rows": 1
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 1571,
+        "read": 1449,
+        "output": 78,
+        "usd": 0.00050179,
+        "ms": 3473
+      },
+      "tokens": 3102
+    },
+    {
+      "id": "lookup-code-1",
+      "mode": "code",
+      "kind": "lookup",
+      "round": 1,
+      "correct": true,
+      "answer": {
+        "id": 50704504226,
+        "conclusion": "failure"
+      },
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "return runs({id: 50704504226});"
+          },
+          "chars": 79,
+          "rows": 1,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 1
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 887,
+        "read": 2005,
+        "output": 86,
+        "usd": 0.00037405,
+        "ms": 3513
+      },
+      "tokens": 2982
+    },
+    {
+      "id": "lookup-report-1",
+      "mode": "report",
+      "kind": "lookup",
+      "round": 1,
+      "correct": true,
+      "answer": {
+        "id": 50704504226,
+        "conclusion": "failure"
+      },
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "lookup",
+            "id": 50704504226
+          },
+          "chars": 41
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 1497,
+        "read": 1369,
+        "output": 101,
+        "usd": 0.00049719,
+        "ms": 4053
+      },
+      "tokens": 2971
+    },
+    {
+      "id": "priorities-code-1",
+      "mode": "code",
+      "kind": "priorities",
+      "round": 1,
+      "correct": true,
+      "answer": {
+        "byCount": {
+          "name": "merge-reports",
+          "count": 12,
+          "seconds": 283
+        },
+        "byTime": {
+          "name": "Android - ubuntu-large",
+          "count": 4,
+          "seconds": 12180
+        }
+      },
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const jobs = failedJobs(); const g = {}; for (const j of jobs) { const k = j.name; if (!g[k]) g[k] = {name:k,count:0,seconds:0}; g[k].count++; g[k].seconds += j.seconds; } const arr = Object.values(g); const byCount = [...arr].sort((a,b)=> b.count-a.count || (a.name<b.name?-1:a.name>b.name?1:0))[0]; const byTime = [...arr].sort((a,b)=> b.seconds-a.seconds || (a.name<b.name?-1:a.name>b.name?1:0))[0]; return {byCount, byTime, total: jobs.length};"
+          },
+          "chars": 141,
+          "reads": [
+            {
+              "tool": "failed_jobs",
+              "rows": 21
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 1134,
+        "read": 2176,
+        "output": 345,
+        "usd": 0.00056376,
+        "ms": 5005
+      },
+      "tokens": 3659
+    },
+    {
+      "id": "priorities-report-1",
+      "mode": "report",
+      "kind": "priorities",
+      "round": 1,
+      "correct": true,
+      "answer": {
+        "byCount": {
+          "name": "merge-reports",
+          "count": 12,
+          "seconds": 283
+        },
+        "byTime": {
+          "name": "Android - ubuntu-large",
+          "count": 4,
+          "seconds": 12180
+        }
+      },
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "priorities"
+          },
+          "chars": 130
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 961,
+        "read": 2150,
+        "output": 176,
+        "usd": 0.00044439999999999996,
+        "ms": 4197
+      },
+      "tokens": 3291
+    },
+    {
+      "id": "priorities-direct-1",
+      "mode": "direct",
+      "kind": "priorities",
+      "round": 1,
+      "correct": true,
+      "answer": {
+        "byCount": {
+          "name": "merge-reports",
+          "count": 12,
+          "seconds": 283
+        },
+        "byTime": {
+          "name": "Android - ubuntu-large",
+          "count": 4,
+          "seconds": 12180
+        }
+      },
+      "calls": [
+        {
+          "tool": "failed_jobs",
+          "args": {},
+          "chars": 1742,
+          "rows": 21
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 1649,
+        "read": 2312,
+        "output": 856,
+        "usd": 0.0009236200000000001,
+        "ms": 6127
+      },
+      "tokens": 4821
+    },
+    {
+      "id": "triage-report-1",
+      "mode": "report",
+      "kind": "triage",
+      "round": 1,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441570234,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 12180
+        },
+        {
+          "workflowId": 441308228,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 3650
+        },
+        {
+          "workflowId": 441570248,
+          "attempts": 38,
+          "failures": 12,
+          "failedJobSeconds": 283
+        }
+      ],
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "triage"
+          },
+          "chars": 228,
+          "rows": 3
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 1199,
+        "read": 2194,
+        "output": 641,
+        "usd": 0.00080034,
+        "ms": 6192
+      },
+      "tokens": 4038
+    },
+    {
+      "id": "triage-direct-1",
+      "mode": "direct",
+      "kind": "triage",
+      "round": 1,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441570234,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 12180
+        },
+        {
+          "workflowId": 441308228,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 3650
+        },
+        {
+          "workflowId": 441570248,
+          "attempts": 38,
+          "failures": 12,
+          "failedJobSeconds": 283
+        }
+      ],
+      "calls": [
+        {
+          "tool": "runs",
+          "args": {},
+          "chars": 7828,
+          "rows": 100
+        },
+        {
+          "tool": "failed_jobs",
+          "args": {},
+          "chars": 1742,
+          "rows": 21
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 5281,
+        "read": 2356,
+        "output": 2217,
+        "usd": 0.0024183599999999996,
+        "ms": 11032
+      },
+      "tokens": 9858
+    },
+    {
+      "id": "triage-code-1",
+      "mode": "code",
+      "kind": "triage",
+      "round": 1,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441570234,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 12180
+        },
+        {
+          "workflowId": 441308228,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 3650
+        },
+        {
+          "workflowId": 441570248,
+          "attempts": 38,
+          "failures": 12,
+          "failedJobSeconds": 283
+        }
+      ],
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "return runs();"
+          },
+          "chars": 7828,
+          "rows": 100,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 100
+            }
+          ]
+        },
+        {
+          "tool": "execute",
+          "args": {
+            "source": "return failedJobs();"
+          },
+          "chars": 1742,
+          "rows": 21,
+          "reads": [
+            {
+              "tool": "failed_jobs",
+              "rows": 21
+            }
+          ]
+        },
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const R = runs(); const J = failedJobs();\nconst byId = new Map(R.map(r => [r.id, r]));\nconst stats = {};\nfor (const r of R) {\n  if (r.conclusion !== 'success' && r.conclusion !== 'failure') continue;\n  const s = stats[r.workflowId] ??= { workflowId: r.workflowId, attempts: 0, failures: 0, failedJobSeconds: 0 };\n  s.attempts++;\n  if (r.conclusion === 'failure') s.failures++;\n}\nfor (const j of J) {\n  const r = byId.get(j.runId);\n  if (!r) continue;\n  const s = stats[r.workflowId];\n  if (s) s.failedJobSeconds += j.seconds;\n}\nconst out = Object.values(stats)\n  .filter(s => s.attempts >= 4 && s.failures >= 1)\n  .sort((a, b) => b.failedJobSeconds - a.failedJobSeconds || a.workflowId - b.workflowId);\nconst orphan = J.filter(j => !byId.has(j.runId) || byId.get(j.runId).conclusion !== 'failure').map(j => j.id);\nreturn { out, orphan };"
+          },
+          "chars": 248,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 100
+            },
+            {
+              "tool": "failed_jobs",
+              "rows": 21
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 6,
+        "write": 6353,
+        "read": 8248,
+        "output": 1533,
+        "usd": 0.00233388,
+        "ms": 9716
+      },
+      "tokens": 16140
+    },
+    {
+      "id": "latency-direct-1",
+      "mode": "direct",
+      "kind": "latency",
+      "round": 1,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441308218,
+          "successes": 4,
+          "p50": 1816,
+          "p95": 2024
+        },
+        {
+          "workflowId": 402102528,
+          "successes": 4,
+          "p50": 434,
+          "p95": 469
+        },
+        {
+          "workflowId": 441570245,
+          "successes": 10,
+          "p50": 224,
+          "p95": 270
+        }
+      ],
+      "calls": [
+        {
+          "tool": "runs",
+          "args": {
+            "conclusion": "success"
+          },
+          "chars": 4627,
+          "rows": 59
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 2879,
+        "read": 2336,
+        "output": 1454,
+        "usd": 0.00147146,
+        "ms": 7895
+      },
+      "tokens": 6673
+    },
+    {
+      "id": "latency-code-1",
+      "mode": "code",
+      "kind": "latency",
+      "round": 1,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441308218,
+          "successes": 4,
+          "p50": 1816,
+          "p95": 2024
+        },
+        {
+          "workflowId": 402102528,
+          "successes": 4,
+          "p50": 434,
+          "p95": 469
+        },
+        {
+          "workflowId": 441570245,
+          "successes": 10,
+          "p50": 224,
+          "p95": 270
+        }
+      ],
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const r = runs(); return r.length + \" \" + JSON.stringify(r.slice(0,3));"
+          },
+          "chars": 272,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 100
+            }
+          ]
+        },
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const r = runs({conclusion:\"success\"});\nconst g = {};\nfor (const x of r) { (g[x.workflowId] ||= []).push(x.seconds); }\nconst out = [];\nfor (const k in g) {\n  const a = g[k].slice().sort((x,y)=>x-y);\n  const n = a.length;\n  if (n < 4) continue;\n  const idx = p => a[Math.ceil(p*n)-1];\n  out.push({workflowId: Number(k), successes: n, p50: idx(0.5), p95: idx(0.95)});\n}\nout.sort((u,v)=> v.p95-u.p95 || u.workflowId-v.workflowId);\nreturn JSON.stringify(out.slice(0,3));"
+          },
+          "chars": 207,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 59
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 6,
+        "write": 1475,
+        "read": 3949,
+        "output": 468,
+        "usd": 0.0007139900000000001,
+        "ms": 5461
+      },
+      "tokens": 5898
+    },
+    {
+      "id": "latency-report-1",
+      "mode": "report",
+      "kind": "latency",
+      "round": 1,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441308218,
+          "successes": 4,
+          "p50": 1816,
+          "p95": 2024
+        },
+        {
+          "workflowId": 402102528,
+          "successes": 4,
+          "p50": 434,
+          "p95": 469
+        },
+        {
+          "workflowId": 441570245,
+          "successes": 10,
+          "p50": 224,
+          "p95": 270
+        }
+      ],
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "latency"
+          },
+          "chars": 181,
+          "rows": 3
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 1010,
+        "read": 2175,
+        "output": 200,
+        "usd": 0.00046905000000000004,
+        "ms": 4356
+      },
+      "tokens": 3389
+    },
+    {
+      "id": "lookup-code-2",
+      "mode": "code",
+      "kind": "lookup",
+      "round": 2,
+      "correct": true,
+      "answer": {
+        "id": 50704504226,
+        "conclusion": "failure"
+      },
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "return runs({id: 50704504226});"
+          },
+          "chars": 79,
+          "rows": 1,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 1
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 520,
+        "read": 2370,
+        "output": 86,
+        "usd": 0.00030379999999999996,
+        "ms": 3894
+      },
+      "tokens": 2980
+    },
+    {
+      "id": "lookup-report-2",
+      "mode": "report",
+      "kind": "lookup",
+      "round": 2,
+      "correct": true,
+      "answer": {
+        "id": 50704504226,
+        "conclusion": "failure"
+      },
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "lookup",
+            "id": 50704504226
+          },
+          "chars": 41
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 519,
+        "read": 2345,
+        "output": 101,
+        "usd": 0.00031135,
+        "ms": 3601
+      },
+      "tokens": 2969
+    },
+    {
+      "id": "lookup-direct-2",
+      "mode": "direct",
+      "kind": "lookup",
+      "round": 2,
+      "correct": true,
+      "answer": {
+        "id": 50704504226,
+        "conclusion": "failure"
+      },
+      "calls": [
+        {
+          "tool": "runs",
+          "args": {
+            "id": 50704504226
+          },
+          "chars": 79,
+          "rows": 1
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 513,
+        "read": 2507,
+        "output": 78,
+        "usd": 0.00030077,
+        "ms": 4227
+      },
+      "tokens": 3102
+    },
+    {
+      "id": "priorities-report-2",
+      "mode": "report",
+      "kind": "priorities",
+      "round": 2,
+      "correct": true,
+      "answer": {
+        "byCount": {
+          "name": "merge-reports",
+          "count": 12,
+          "seconds": 283
+        },
+        "byTime": {
+          "name": "Android - ubuntu-large",
+          "count": 4,
+          "seconds": 12180
+        }
+      },
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "priorities"
+          },
+          "chars": 130
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 591,
+        "read": 2516,
+        "output": 174,
+        "usd": 0.00037306,
+        "ms": 3998
+      },
+      "tokens": 3285
+    },
+    {
+      "id": "priorities-direct-2",
+      "mode": "direct",
+      "kind": "priorities",
+      "round": 2,
+      "correct": true,
+      "answer": {
+        "byCount": {
+          "name": "merge-reports",
+          "count": 12,
+          "seconds": 283
+        },
+        "byTime": {
+          "name": "Android - ubuntu-large",
+          "count": 4,
+          "seconds": 12180
+        }
+      },
+      "calls": [
+        {
+          "tool": "failed_jobs",
+          "args": {},
+          "chars": 1742,
+          "rows": 21
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 1334,
+        "read": 2680,
+        "output": 474,
+        "usd": 0.0006733,
+        "ms": 5572
+      },
+      "tokens": 4492
+    },
+    {
+      "id": "priorities-code-2",
+      "mode": "code",
+      "kind": "priorities",
+      "round": 2,
+      "correct": true,
+      "answer": {
+        "byCount": {
+          "name": "merge-reports",
+          "count": 12,
+          "seconds": 283
+        },
+        "byTime": {
+          "name": "Android - ubuntu-large",
+          "count": 4,
+          "seconds": 12180
+        }
+      },
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const jobs = failedJobs(); const g = {}; for (const j of jobs) { const k = j.name; if (!g[k]) g[k] = {name:k,count:0,seconds:0}; g[k].count++; g[k].seconds += j.seconds; } const arr = Object.values(g); const byCount = [...arr].sort((a,b)=> b.count-a.count || (a.name<b.name?-1:a.name>b.name?1:0))[0]; const byTime = [...arr].sort((a,b)=> b.seconds-a.seconds || (a.name<b.name?-1:a.name>b.name?1:0))[0]; return {byCount, byTime, total: jobs.length};"
+          },
+          "chars": 141,
+          "reads": [
+            {
+              "tool": "failed_jobs",
+              "rows": 21
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 766,
+        "read": 2542,
+        "output": 345,
+        "usd": 0.00049382,
+        "ms": 4502
+      },
+      "tokens": 3657
+    },
+    {
+      "id": "triage-direct-2",
+      "mode": "direct",
+      "kind": "triage",
+      "round": 2,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441570234,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 12180
+        },
+        {
+          "workflowId": 441308228,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 3650
+        },
+        {
+          "workflowId": 441570248,
+          "attempts": 38,
+          "failures": 12,
+          "failedJobSeconds": 283
+        }
+      ],
+      "calls": [
+        {
+          "tool": "runs",
+          "args": {},
+          "chars": 7828,
+          "rows": 100
+        },
+        {
+          "tool": "failed_jobs",
+          "args": {},
+          "chars": 1742,
+          "rows": 21
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 4867,
+        "read": 2766,
+        "output": 2501,
+        "usd": 0.00248066,
+        "ms": 11494
+      },
+      "tokens": 10138
+    },
+    {
+      "id": "triage-code-2",
+      "mode": "code",
+      "kind": "triage",
+      "round": 2,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441570234,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 12180
+        },
+        {
+          "workflowId": 441308228,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 3650
+        },
+        {
+          "workflowId": 441570248,
+          "attempts": 38,
+          "failures": 12,
+          "failedJobSeconds": 283
+        }
+      ],
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "return { runs: runs(), failedJobs: failedJobs() };"
+          },
+          "chars": 9593,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 100
+            },
+            {
+              "tool": "failed_jobs",
+              "rows": 21
+            }
+          ]
+        },
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const R = runs(); const J = failedJobs();\nconst byId = {}; for (const r of R) byId[r.id] = r;\nconst g = {};\nfor (const r of R) {\n  if (r.conclusion !== 'success' && r.conclusion !== 'failure') continue;\n  const w = g[r.workflowId] ||= {workflowId: r.workflowId, attempts: 0, failures: 0, failedJobSeconds: 0};\n  w.attempts++;\n  if (r.conclusion === 'failure') w.failures++;\n}\nfor (const j of J) {\n  const r = byId[j.runId];\n  if (!r) continue;\n  const w = g[r.workflowId];\n  if (w) w.failedJobSeconds += j.seconds;\n}\nconst out = Object.values(g).filter(w => w.attempts >= 4 && w.failures >= 1)\n  .sort((a, b) => b.failedJobSeconds - a.failedJobSeconds || a.workflowId - b.workflowId);\nreturn out;"
+          },
+          "chars": 228,
+          "rows": 3,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 100
+            },
+            {
+              "tool": "failed_jobs",
+              "rows": 21
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 6,
+        "write": 5604,
+        "read": 8561,
+        "output": 1316,
+        "usd": 0.00206621,
+        "ms": 8379
+      },
+      "tokens": 15487
+    },
+    {
+      "id": "triage-report-2",
+      "mode": "report",
+      "kind": "triage",
+      "round": 2,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441570234,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 12180
+        },
+        {
+          "workflowId": 441308228,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 3650
+        },
+        {
+          "workflowId": 441570248,
+          "attempts": 38,
+          "failures": 12,
+          "failedJobSeconds": 283
+        }
+      ],
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "triage"
+          },
+          "chars": 228,
+          "rows": 3
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 777,
+        "read": 2605,
+        "output": 456,
+        "usd": 0.0006535499999999999,
+        "ms": 5815
+      },
+      "tokens": 3842
+    },
+    {
+      "id": "latency-code-2",
+      "mode": "code",
+      "kind": "latency",
+      "round": 2,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441308218,
+          "successes": 4,
+          "p50": 1816,
+          "p95": 2024
+        },
+        {
+          "workflowId": 402102528,
+          "successes": 4,
+          "p50": 434,
+          "p95": 469
+        },
+        {
+          "workflowId": 441570245,
+          "successes": 10,
+          "p50": 224,
+          "p95": 270
+        }
+      ],
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const r = runs(); return r.length + \" \" + JSON.stringify(r.slice(0,3));"
+          },
+          "chars": 272,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 100
+            }
+          ]
+        },
+        {
+          "tool": "execute",
+          "args": {
+            "source": "return JSON.stringify(runs().filter(x=>x.conclusion===\"success\").slice(0,3));"
+          },
+          "chars": 268,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 100
+            }
+          ]
+        },
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const all = runs();\nconst g = {};\nfor (const r of all) {\n  if (r.conclusion !== \"success\") continue;\n  (g[r.workflowId] = g[r.workflowId] || []).push(r.seconds);\n}\nconst pick = (arr, p) => { const s = [...arr].sort((a,b)=>a-b); return s[Math.ceil(p*s.length)-1]; };\nconst out = [];\nfor (const k of Object.keys(g)) {\n  const a = g[k];\n  if (a.length < 4) continue;\n  out.push({workflowId: Number(k), successes: a.length, p50: pick(a,0.5), p95: pick(a,0.95)});\n}\nout.sort((x,y)=> y.p95 - x.p95 || x.workflowId - y.workflowId);\nreturn JSON.stringify(out.slice(0,3));"
+          },
+          "chars": 207,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 100
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 6,
+        "write": 1409,
+        "read": 4626,
+        "output": 594,
+        "usd": 0.00077056,
+        "ms": 5962
+      },
+      "tokens": 6635
+    },
+    {
+      "id": "latency-report-2",
+      "mode": "report",
+      "kind": "latency",
+      "round": 2,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441308218,
+          "successes": 4,
+          "p50": 1816,
+          "p95": 2024
+        },
+        {
+          "workflowId": 402102528,
+          "successes": 4,
+          "p50": 434,
+          "p95": 469
+        },
+        {
+          "workflowId": 441570245,
+          "successes": 10,
+          "p50": 224,
+          "p95": 270
+        }
+      ],
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "latency"
+          },
+          "chars": 181,
+          "rows": 3
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 617,
+        "read": 2568,
+        "output": 200,
+        "usd": 0.00039438,
+        "ms": 3808
+      },
+      "tokens": 3389
+    },
+    {
+      "id": "latency-direct-2",
+      "mode": "direct",
+      "kind": "latency",
+      "round": 2,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441308218,
+          "successes": 4,
+          "p50": 1816,
+          "p95": 2024
+        },
+        {
+          "workflowId": 402102528,
+          "successes": 4,
+          "p50": 434,
+          "p95": 469
+        },
+        {
+          "workflowId": 441570245,
+          "successes": 10,
+          "p50": 224,
+          "p95": 270
+        }
+      ],
+      "calls": [
+        {
+          "tool": "runs",
+          "args": {
+            "conclusion": "success"
+          },
+          "chars": 4627,
+          "rows": 59
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 2488,
+        "read": 2731,
+        "output": 1605,
+        "usd": 0.0014727100000000001,
+        "ms": 8553
+      },
+      "tokens": 6828
+    },
+    {
+      "id": "lookup-report-3",
+      "mode": "report",
+      "kind": "lookup",
+      "round": 3,
+      "correct": true,
+      "answer": {
+        "id": 50704504226,
+        "conclusion": "failure"
+      },
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "lookup",
+            "id": 50704504226
+          },
+          "chars": 41
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 519,
+        "read": 2345,
+        "output": 101,
+        "usd": 0.00031135,
+        "ms": 5192
+      },
+      "tokens": 2969
+    },
+    {
+      "id": "lookup-direct-3",
+      "mode": "direct",
+      "kind": "lookup",
+      "round": 3,
+      "correct": true,
+      "answer": {
+        "id": 50704504226,
+        "conclusion": "failure"
+      },
+      "calls": [
+        {
+          "tool": "runs",
+          "args": {
+            "id": 50704504226
+          },
+          "chars": 79,
+          "rows": 1
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 513,
+        "read": 2507,
+        "output": 78,
+        "usd": 0.00030027000000000005,
+        "ms": 3437
+      },
+      "tokens": 3102
+    },
+    {
+      "id": "lookup-code-3",
+      "mode": "code",
+      "kind": "lookup",
+      "round": 3,
+      "correct": true,
+      "answer": {
+        "id": 50704504226,
+        "conclusion": "failure"
+      },
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "return runs({id: 50704504226});"
+          },
+          "chars": 79,
+          "rows": 1,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 1
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 520,
+        "read": 2370,
+        "output": 86,
+        "usd": 0.0003048,
+        "ms": 4363
+      },
+      "tokens": 2980
+    },
+    {
+      "id": "priorities-direct-3",
+      "mode": "direct",
+      "kind": "priorities",
+      "round": 3,
+      "correct": true,
+      "answer": {
+        "byCount": {
+          "name": "merge-reports",
+          "count": 12,
+          "seconds": 283
+        },
+        "byTime": {
+          "name": "Android - ubuntu-large",
+          "count": 4,
+          "seconds": 12180
+        }
+      },
+      "calls": [
+        {
+          "tool": "failed_jobs",
+          "args": {},
+          "chars": 1742,
+          "rows": 21
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 1288,
+        "read": 2679,
+        "output": 552,
+        "usd": 0.00070309,
+        "ms": 5865
+      },
+      "tokens": 4523
+    },
+    {
+      "id": "priorities-code-3",
+      "mode": "code",
+      "kind": "priorities",
+      "round": 3,
+      "correct": true,
+      "answer": {
+        "byCount": {
+          "name": "merge-reports",
+          "count": 12,
+          "seconds": 283
+        },
+        "byTime": {
+          "name": "Android - ubuntu-large",
+          "count": 4,
+          "seconds": 12180
+        }
+      },
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const jobs = failedJobs();\nconst g = {};\nfor (const j of jobs) {\n  if (!g[j.name]) g[j.name] = {name: j.name, count: 0, seconds: 0};\n  g[j.name].count += 1;\n  g[j.name].seconds += j.seconds;\n}\nconst arr = Object.values(g);\nconst byCount = [...arr].sort((a,b)=> b.count-a.count || (a.name<b.name?-1:a.name>b.name?1:0))[0];\nconst byTime = [...arr].sort((a,b)=> b.seconds-a.seconds || (a.name<b.name?-1:a.name>b.name?1:0))[0];\nreturn {byCount, byTime, total: jobs.length};"
+          },
+          "chars": 141,
+          "reads": [
+            {
+              "tool": "failed_jobs",
+              "rows": 21
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 782,
+        "read": 2543,
+        "output": 360,
+        "usd": 0.00050303,
+        "ms": 5633
+      },
+      "tokens": 3689
+    },
+    {
+      "id": "priorities-report-3",
+      "mode": "report",
+      "kind": "priorities",
+      "round": 3,
+      "correct": true,
+      "answer": {
+        "byCount": {
+          "name": "merge-reports",
+          "count": 12,
+          "seconds": 283
+        },
+        "byTime": {
+          "name": "Android - ubuntu-large",
+          "count": 4,
+          "seconds": 12180
+        }
+      },
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "priorities"
+          },
+          "chars": 130
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 592,
+        "read": 2517,
+        "output": 174,
+        "usd": 0.00037327,
+        "ms": 4076
+      },
+      "tokens": 3287
+    },
+    {
+      "id": "triage-code-3",
+      "mode": "code",
+      "kind": "triage",
+      "round": 3,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441570234,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 12180
+        },
+        {
+          "workflowId": 441308228,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 3650
+        },
+        {
+          "workflowId": 441570248,
+          "attempts": 38,
+          "failures": 12,
+          "failedJobSeconds": 283
+        }
+      ],
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const runs = runs();\nconst jobs = failedJobs();\nreturn { runs, jobs };"
+          },
+          "reads": [],
+          "error": "runs is not initialized"
+        },
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const allRuns = runs();\nconst allJobs = failedJobs();\nreturn { runs: allRuns, jobs: allJobs };"
+          },
+          "chars": 9587,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 100
+            },
+            {
+              "tool": "failed_jobs",
+              "rows": 21
+            }
+          ]
+        },
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const R = runs();\nconst J = failedJobs();\nconst runWf = new Map(R.map(r => [r.id, r.workflowId]));\nconst g = {};\nfor (const r of R) {\n  if (r.conclusion !== 'success' && r.conclusion !== 'failure') continue;\n  const o = g[r.workflowId] ||= { workflowId: r.workflowId, attempts: 0, failures: 0, failedJobSeconds: 0 };\n  o.attempts++;\n  if (r.conclusion === 'failure') o.failures++;\n}\nfor (const j of J) {\n  const wf = runWf.get(j.runId);\n  if (wf === undefined) continue;\n  const o = g[wf];\n  if (o) o.failedJobSeconds += j.seconds;\n}\nconst out = Object.values(g)\n  .filter(o => o.attempts >= 4 && o.failures >= 1)\n  .sort((a, b) => b.failedJobSeconds - a.failedJobSeconds || a.workflowId - b.workflowId);\nreturn out;"
+          },
+          "chars": 228,
+          "rows": 3,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 100
+            },
+            {
+              "tool": "failed_jobs",
+              "rows": 21
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 8,
+        "write": 5779,
+        "read": 10456,
+        "output": 1559,
+        "usd": 0.00227136,
+        "ms": 11044
+      },
+      "tokens": 17802
+    },
+    {
+      "id": "triage-report-3",
+      "mode": "report",
+      "kind": "triage",
+      "round": 3,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441570234,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 12180
+        },
+        {
+          "workflowId": 441308228,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 3650
+        },
+        {
+          "workflowId": 441570248,
+          "attempts": 38,
+          "failures": 12,
+          "failedJobSeconds": 283
+        }
+      ],
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "triage"
+          },
+          "chars": 228,
+          "rows": 3
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 739,
+        "read": 2605,
+        "output": 660,
+        "usd": 0.00075445,
+        "ms": 6173
+      },
+      "tokens": 4008
+    },
+    {
+      "id": "triage-direct-3",
+      "mode": "direct",
+      "kind": "triage",
+      "round": 3,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441570234,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 12180
+        },
+        {
+          "workflowId": 441308228,
+          "attempts": 4,
+          "failures": 4,
+          "failedJobSeconds": 3650
+        },
+        {
+          "workflowId": 441570248,
+          "attempts": 38,
+          "failures": 12,
+          "failedJobSeconds": 283
+        }
+      ],
+      "calls": [
+        {
+          "tool": "runs",
+          "args": {},
+          "chars": 7828,
+          "rows": 100
+        },
+        {
+          "tool": "failed_jobs",
+          "args": {},
+          "chars": 1742,
+          "rows": 21
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 4869,
+        "read": 2767,
+        "output": 2535,
+        "usd": 0.0025170699999999997,
+        "ms": 12993
+      },
+      "tokens": 10175
+    },
+    {
+      "id": "latency-report-3",
+      "mode": "report",
+      "kind": "latency",
+      "round": 3,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441308218,
+          "successes": 4,
+          "p50": 1816,
+          "p95": 2024
+        },
+        {
+          "workflowId": 402102528,
+          "successes": 4,
+          "p50": 434,
+          "p95": 469
+        },
+        {
+          "workflowId": 441570245,
+          "successes": 10,
+          "p50": 224,
+          "p95": 270
+        }
+      ],
+      "calls": [
+        {
+          "tool": "report",
+          "args": {
+            "kind": "latency"
+          },
+          "chars": 181,
+          "rows": 3
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 622,
+        "read": 2569,
+        "output": 204,
+        "usd": 0.00039739,
+        "ms": 4977
+      },
+      "tokens": 3399
+    },
+    {
+      "id": "latency-direct-3",
+      "mode": "direct",
+      "kind": "latency",
+      "round": 3,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441308218,
+          "successes": 4,
+          "p50": 1816,
+          "p95": 2024
+        },
+        {
+          "workflowId": 402102528,
+          "successes": 4,
+          "p50": 434,
+          "p95": 469
+        },
+        {
+          "workflowId": 441570245,
+          "successes": 10,
+          "p50": 224,
+          "p95": 270
+        }
+      ],
+      "calls": [
+        {
+          "tool": "runs",
+          "args": {
+            "conclusion": "success"
+          },
+          "chars": 4627,
+          "rows": 59
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 4,
+        "write": 2488,
+        "read": 2731,
+        "output": 1579,
+        "usd": 0.0014597100000000001,
+        "ms": 8573
+      },
+      "tokens": 6802
+    },
+    {
+      "id": "latency-code-3",
+      "mode": "code",
+      "kind": "latency",
+      "round": 3,
+      "correct": true,
+      "answer": [
+        {
+          "workflowId": 441308218,
+          "successes": 4,
+          "p50": 1816,
+          "p95": 2024
+        },
+        {
+          "workflowId": 402102528,
+          "successes": 4,
+          "p50": 434,
+          "p95": 469
+        },
+        {
+          "workflowId": 441570245,
+          "successes": 10,
+          "p50": 224,
+          "p95": 270
+        }
+      ],
+      "calls": [
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const runs = runs(); return {count: runs.length, sample: runs.slice(0,3), conclusions: [...new Set(runs.map(r=>r.conclusion))]};"
+          },
+          "reads": [],
+          "error": "runs is not initialized"
+        },
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const r = runs(); return {count: r.length, sample: r.slice(0,3), conclusions: [...new Set(r.map(x=>x.conclusion))]};"
+          },
+          "chars": 317,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 100
+            }
+          ]
+        },
+        {
+          "tool": "execute",
+          "args": {
+            "source": "const r = runs({conclusion:\"success\"}); const g={}; for(const x of r){(g[x.workflowId] ||= []).push(x.seconds);} const out=[]; for(const k in g){const a=g[k].slice().sort((p,q)=>p-q); const n=a.length; if(n<4) continue; const idx=p=>a[Math.ceil(p*n)-1]; out.push({workflowId:Number(k),successes:n,p50:idx(0.5),p95:idx(0.95)});} out.sort((p,q)=>q.p95-p.p95||p.workflowId-q.workflowId); return out.slice(0,3);"
+          },
+          "chars": 181,
+          "rows": 3,
+          "reads": [
+            {
+              "tool": "runs",
+              "rows": 59
+            }
+          ]
+        }
+      ],
+      "usage": {
+        "model": "claude-haiku-5-5",
+        "input": 8,
+        "write": 1201,
+        "read": 6157,
+        "output": 575,
+        "usd": 0.00073497,
+        "ms": 8173
+      },
+      "tokens": 7941
+    }
+  ]
+}

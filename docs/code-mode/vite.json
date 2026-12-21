@@ -1,0 +1,736 @@
+{
+  "repo": "vitejs/vite",
+  "captured": "2026-12-21",
+  "runs": [
+    {
+      "id": 50753907349,
+      "workflowId": 275784503,
+      "conclusion": "success",
+      "started": "2026-12-21T07:45:17Z",
+      "updated": "2026-12-21T07:45:44Z"
+    },
+    {
+      "id": 50753907154,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-21T07:45:17Z",
+      "updated": "2026-12-21T07:45:48Z"
+    },
+    {
+      "id": 50748284416,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T07:05:43Z",
+      "updated": "2026-12-21T07:05:44Z"
+    },
+    {
+      "id": 50748123654,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T07:04:36Z",
+      "updated": "2026-12-21T07:04:46Z"
+    },
+    {
+      "id": 50747791472,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-21T07:02:11Z",
+      "updated": "2026-12-21T07:02:45Z"
+    },
+    {
+      "id": 50747791528,
+      "workflowId": 6990137,
+      "conclusion": "failure",
+      "started": "2026-12-21T07:02:11Z",
+      "updated": "2026-12-21T07:05:18Z"
+    },
+    {
+      "id": 50747791589,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-21T07:02:11Z",
+      "updated": "2026-12-21T07:03:22Z"
+    },
+    {
+      "id": 50747790621,
+      "workflowId": 150200073,
+      "conclusion": "success",
+      "started": "2026-12-21T07:02:10Z",
+      "updated": "2026-12-21T07:02:54Z"
+    },
+    {
+      "id": 50747130337,
+      "workflowId": 6990137,
+      "conclusion": "success",
+      "started": "2026-12-21T06:57:23Z",
+      "updated": "2026-12-21T07:01:37Z"
+    },
+    {
+      "id": 50747130422,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-21T06:57:23Z",
+      "updated": "2026-12-21T06:57:59Z"
+    },
+    {
+      "id": 50747130295,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-21T06:57:23Z",
+      "updated": "2026-12-21T06:58:27Z"
+    },
+    {
+      "id": 50747129814,
+      "workflowId": 150200073,
+      "conclusion": "success",
+      "started": "2026-12-21T06:57:23Z",
+      "updated": "2026-12-21T06:58:17Z"
+    },
+    {
+      "id": 50746766540,
+      "workflowId": 5773433,
+      "conclusion": "success",
+      "started": "2026-12-21T06:54:43Z",
+      "updated": "2026-12-21T06:54:56Z"
+    },
+    {
+      "id": 50746766353,
+      "workflowId": 339491656,
+      "conclusion": "skipped",
+      "started": "2026-12-21T06:54:43Z",
+      "updated": "2026-12-21T06:54:43Z"
+    },
+    {
+      "id": 50745880526,
+      "workflowId": 6990137,
+      "conclusion": "failure",
+      "started": "2026-12-21T06:48:15Z",
+      "updated": "2026-12-21T06:53:10Z"
+    },
+    {
+      "id": 50745880439,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-21T06:48:15Z",
+      "updated": "2026-12-21T06:48:51Z"
+    },
+    {
+      "id": 50745880414,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-21T06:48:15Z",
+      "updated": "2026-12-21T06:49:06Z"
+    },
+    {
+      "id": 50745878748,
+      "workflowId": 150200073,
+      "conclusion": "success",
+      "started": "2026-12-21T06:48:14Z",
+      "updated": "2026-12-21T06:49:02Z"
+    },
+    {
+      "id": 50745839651,
+      "workflowId": 339491656,
+      "conclusion": "skipped",
+      "started": "2026-12-21T06:47:57Z",
+      "updated": "2026-12-21T06:47:58Z"
+    },
+    {
+      "id": 50745839648,
+      "workflowId": 5773433,
+      "conclusion": "success",
+      "started": "2026-12-21T06:47:57Z",
+      "updated": "2026-12-21T06:48:13Z"
+    },
+    {
+      "id": 50745839251,
+      "workflowId": 5773433,
+      "conclusion": "success",
+      "started": "2026-12-21T06:47:57Z",
+      "updated": "2026-12-21T06:48:11Z"
+    },
+    {
+      "id": 50745839414,
+      "workflowId": 339491656,
+      "conclusion": "skipped",
+      "started": "2026-12-21T06:47:57Z",
+      "updated": "2026-12-21T06:47:58Z"
+    },
+    {
+      "id": 50745525183,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T06:45:38Z",
+      "updated": "2026-12-21T06:45:39Z"
+    },
+    {
+      "id": 50745507453,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T06:45:30Z",
+      "updated": "2026-12-21T06:45:31Z"
+    },
+    {
+      "id": 50745476591,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T06:45:18Z",
+      "updated": "2026-12-21T06:45:19Z"
+    },
+    {
+      "id": 50745361870,
+      "workflowId": 33708038,
+      "conclusion": "success",
+      "started": "2026-12-21T06:44:29Z",
+      "updated": "2026-12-21T06:45:26Z"
+    },
+    {
+      "id": 50743372219,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T06:29:51Z",
+      "updated": "2026-12-21T06:29:52Z"
+    },
+    {
+      "id": 50743319722,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T06:29:28Z",
+      "updated": "2026-12-21T06:29:29Z"
+    },
+    {
+      "id": 50743203213,
+      "workflowId": 33708038,
+      "conclusion": "success",
+      "started": "2026-12-21T06:28:35Z",
+      "updated": "2026-12-21T06:29:41Z"
+    },
+    {
+      "id": 50737472496,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T05:44:04Z",
+      "updated": "2026-12-21T05:44:05Z"
+    },
+    {
+      "id": 50733444931,
+      "workflowId": 6990137,
+      "conclusion": "success",
+      "started": "2026-12-21T05:12:34Z",
+      "updated": "2026-12-21T05:17:22Z"
+    },
+    {
+      "id": 50733444992,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-21T05:12:34Z",
+      "updated": "2026-12-21T05:13:04Z"
+    },
+    {
+      "id": 50733444900,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-21T05:12:34Z",
+      "updated": "2026-12-21T05:13:07Z"
+    },
+    {
+      "id": 50733444020,
+      "workflowId": 150200073,
+      "conclusion": "success",
+      "started": "2026-12-21T05:12:34Z",
+      "updated": "2026-12-21T05:13:23Z"
+    },
+    {
+      "id": 50723545080,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T03:47:11Z",
+      "updated": "2026-12-21T03:47:12Z"
+    },
+    {
+      "id": 50722835587,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T03:40:55Z",
+      "updated": "2026-12-21T03:41:05Z"
+    },
+    {
+      "id": 50719881170,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T03:15:30Z",
+      "updated": "2026-12-21T03:15:36Z"
+    },
+    {
+      "id": 50719565896,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-21T03:12:56Z",
+      "updated": "2026-12-21T03:13:40Z"
+    },
+    {
+      "id": 50719565856,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-21T03:12:56Z",
+      "updated": "2026-12-21T03:13:30Z"
+    },
+    {
+      "id": 50719565831,
+      "workflowId": 6990137,
+      "conclusion": "success",
+      "started": "2026-12-21T03:12:56Z",
+      "updated": "2026-12-21T03:17:59Z"
+    },
+    {
+      "id": 50719563196,
+      "workflowId": 150200073,
+      "conclusion": "success",
+      "started": "2026-12-21T03:12:55Z",
+      "updated": "2026-12-21T03:13:45Z"
+    },
+    {
+      "id": 50717311863,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-21T02:53:13Z",
+      "updated": "2026-12-21T02:53:15Z"
+    },
+    {
+      "id": 50712771599,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-21T02:13:39Z",
+      "updated": "2026-12-21T02:14:11Z"
+    },
+    {
+      "id": 50712771707,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-21T02:13:39Z",
+      "updated": "2026-12-21T02:14:13Z"
+    },
+    {
+      "id": 50712771728,
+      "workflowId": 6990137,
+      "conclusion": "success",
+      "started": "2026-12-21T02:13:39Z",
+      "updated": "2026-12-21T02:17:56Z"
+    },
+    {
+      "id": 50712770836,
+      "workflowId": 150200073,
+      "conclusion": "success",
+      "started": "2026-12-21T02:13:38Z",
+      "updated": "2026-12-21T02:14:22Z"
+    },
+    {
+      "id": 50700126922,
+      "workflowId": 11220718,
+      "conclusion": "success",
+      "started": "2026-12-21T00:19:59Z",
+      "updated": "2026-12-21T00:20:12Z"
+    },
+    {
+      "id": 50699094694,
+      "workflowId": 5773432,
+      "conclusion": "success",
+      "started": "2026-12-21T00:10:44Z",
+      "updated": "2026-12-21T00:10:55Z"
+    },
+    {
+      "id": 50698698715,
+      "workflowId": 5773433,
+      "conclusion": "success",
+      "started": "2026-12-21T00:07:07Z",
+      "updated": "2026-12-21T00:07:17Z"
+    },
+    {
+      "id": 50698698863,
+      "workflowId": 339491656,
+      "conclusion": "skipped",
+      "started": "2026-12-21T00:07:07Z",
+      "updated": "2026-12-21T00:07:18Z"
+    },
+    {
+      "id": 50561430590,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-20T00:49:15Z",
+      "updated": "2026-12-20T00:49:16Z"
+    },
+    {
+      "id": 50558556384,
+      "workflowId": 11220718,
+      "conclusion": "success",
+      "started": "2026-12-20T00:18:45Z",
+      "updated": "2026-12-20T00:18:56Z"
+    },
+    {
+      "id": 50557737425,
+      "workflowId": 5773432,
+      "conclusion": "success",
+      "started": "2026-12-20T00:09:58Z",
+      "updated": "2026-12-20T00:10:10Z"
+    },
+    {
+      "id": 50551880295,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-19T23:08:24Z",
+      "updated": "2026-12-19T23:08:25Z"
+    },
+    {
+      "id": 50525579030,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-19T18:46:28Z",
+      "updated": "2026-12-19T18:46:29Z"
+    },
+    {
+      "id": 50519781881,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-19T17:51:24Z",
+      "updated": "2026-12-19T17:51:25Z"
+    },
+    {
+      "id": 50519773875,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-19T17:51:20Z",
+      "updated": "2026-12-19T17:51:21Z"
+    },
+    {
+      "id": 50494590481,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-19T13:43:49Z",
+      "updated": "2026-12-19T13:43:50Z"
+    },
+    {
+      "id": 50485409621,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-19T12:07:44Z",
+      "updated": "2026-12-19T12:07:45Z"
+    },
+    {
+      "id": 50469107180,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-19T09:09:54Z",
+      "updated": "2026-12-19T09:09:55Z"
+    },
+    {
+      "id": 50462867860,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-19T08:01:24Z",
+      "updated": "2026-12-19T08:01:25Z"
+    },
+    {
+      "id": 50416887863,
+      "workflowId": 11220718,
+      "conclusion": "success",
+      "started": "2026-12-19T00:17:18Z",
+      "updated": "2026-12-19T00:17:45Z"
+    },
+    {
+      "id": 50415845428,
+      "workflowId": 5773432,
+      "conclusion": "success",
+      "started": "2026-12-19T00:09:12Z",
+      "updated": "2026-12-19T00:09:27Z"
+    },
+    {
+      "id": 50397256223,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-18T22:00:20Z",
+      "updated": "2026-12-18T22:00:21Z"
+    },
+    {
+      "id": 50350876628,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-18T17:34:37Z",
+      "updated": "2026-12-18T17:34:38Z"
+    },
+    {
+      "id": 50350148287,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-18T17:30:48Z",
+      "updated": "2026-12-18T17:30:49Z"
+    },
+    {
+      "id": 50326464094,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-18T15:26:31Z",
+      "updated": "2026-12-18T15:26:32Z"
+    },
+    {
+      "id": 50270469315,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-18T09:53:03Z",
+      "updated": "2026-12-18T09:53:04Z"
+    },
+    {
+      "id": 50219441040,
+      "workflowId": 339491656,
+      "conclusion": "skipped",
+      "started": "2026-12-18T03:44:38Z",
+      "updated": "2026-12-18T03:44:39Z"
+    },
+    {
+      "id": 50219441069,
+      "workflowId": 5773433,
+      "conclusion": "success",
+      "started": "2026-12-18T03:44:38Z",
+      "updated": "2026-12-18T03:44:47Z"
+    },
+    {
+      "id": 50218198500,
+      "workflowId": 150200073,
+      "conclusion": "success",
+      "started": "2026-12-18T03:34:40Z",
+      "updated": "2026-12-18T03:35:21Z"
+    },
+    {
+      "id": 50218198719,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-18T03:34:40Z",
+      "updated": "2026-12-18T03:35:24Z"
+    },
+    {
+      "id": 50218198692,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-18T03:34:40Z",
+      "updated": "2026-12-18T03:36:03Z"
+    },
+    {
+      "id": 50218198696,
+      "workflowId": 6990137,
+      "conclusion": "success",
+      "started": "2026-12-18T03:34:40Z",
+      "updated": "2026-12-18T03:39:45Z"
+    },
+    {
+      "id": 50217241418,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-18T03:27:03Z",
+      "updated": "2026-12-18T03:27:33Z"
+    },
+    {
+      "id": 50217241456,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-18T03:27:03Z",
+      "updated": "2026-12-18T03:28:20Z"
+    },
+    {
+      "id": 50217241404,
+      "workflowId": 6990137,
+      "conclusion": "success",
+      "started": "2026-12-18T03:27:03Z",
+      "updated": "2026-12-18T03:32:23Z"
+    },
+    {
+      "id": 50217240757,
+      "workflowId": 150200073,
+      "conclusion": "success",
+      "started": "2026-12-18T03:27:02Z",
+      "updated": "2026-12-18T03:27:54Z"
+    },
+    {
+      "id": 50217216589,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-18T03:26:50Z",
+      "updated": "2026-12-18T03:26:51Z"
+    },
+    {
+      "id": 50191078634,
+      "workflowId": 11220718,
+      "conclusion": "success",
+      "started": "2026-12-18T00:18:20Z",
+      "updated": "2026-12-18T00:18:35Z"
+    },
+    {
+      "id": 50189775986,
+      "workflowId": 5773432,
+      "conclusion": "success",
+      "started": "2026-12-18T00:09:56Z",
+      "updated": "2026-12-18T00:10:07Z"
+    },
+    {
+      "id": 50140916859,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-17T19:40:41Z",
+      "updated": "2026-12-17T19:40:42Z"
+    },
+    {
+      "id": 50029923149,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-17T10:18:43Z",
+      "updated": "2026-12-17T10:18:51Z"
+    },
+    {
+      "id": 50023747762,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-17T09:44:54Z",
+      "updated": "2026-12-17T09:44:55Z"
+    },
+    {
+      "id": 50023638460,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-17T09:44:17Z",
+      "updated": "2026-12-17T09:44:18Z"
+    },
+    {
+      "id": 50023490277,
+      "workflowId": 33708038,
+      "conclusion": "success",
+      "started": "2026-12-17T09:43:29Z",
+      "updated": "2026-12-17T09:44:32Z"
+    },
+    {
+      "id": 50021400975,
+      "workflowId": 6990137,
+      "conclusion": "success",
+      "started": "2026-12-17T09:31:47Z",
+      "updated": "2026-12-17T09:37:41Z"
+    },
+    {
+      "id": 50021400912,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-17T09:31:47Z",
+      "updated": "2026-12-17T09:32:30Z"
+    },
+    {
+      "id": 50021400888,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-17T09:31:47Z",
+      "updated": "2026-12-17T09:32:18Z"
+    },
+    {
+      "id": 50021400332,
+      "workflowId": 150200073,
+      "conclusion": "success",
+      "started": "2026-12-17T09:31:47Z",
+      "updated": "2026-12-17T09:32:36Z"
+    },
+    {
+      "id": 50021341229,
+      "workflowId": 6990137,
+      "conclusion": "success",
+      "started": "2026-12-17T09:31:27Z",
+      "updated": "2026-12-17T09:37:25Z"
+    },
+    {
+      "id": 50021341251,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-17T09:31:27Z",
+      "updated": "2026-12-17T09:31:52Z"
+    },
+    {
+      "id": 50021341286,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-17T09:31:27Z",
+      "updated": "2026-12-17T09:32:06Z"
+    },
+    {
+      "id": 50021339912,
+      "workflowId": 150200073,
+      "conclusion": "success",
+      "started": "2026-12-17T09:31:26Z",
+      "updated": "2026-12-17T09:32:11Z"
+    },
+    {
+      "id": 50021268854,
+      "workflowId": 33708038,
+      "conclusion": "skipped",
+      "started": "2026-12-17T09:31:03Z",
+      "updated": "2026-12-17T09:31:04Z"
+    },
+    {
+      "id": 49979409685,
+      "workflowId": 150200073,
+      "conclusion": "success",
+      "started": "2026-12-17T04:54:55Z",
+      "updated": "2026-12-17T04:55:39Z"
+    },
+    {
+      "id": 49979410512,
+      "workflowId": 119782365,
+      "conclusion": "success",
+      "started": "2026-12-17T04:54:55Z",
+      "updated": "2026-12-17T04:55:22Z"
+    },
+    {
+      "id": 49979410470,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-17T04:54:55Z",
+      "updated": "2026-12-17T04:56:01Z"
+    },
+    {
+      "id": 49979410508,
+      "workflowId": 6990137,
+      "conclusion": "success",
+      "started": "2026-12-17T04:54:55Z",
+      "updated": "2026-12-17T04:59:07Z"
+    },
+    {
+      "id": 49979376735,
+      "workflowId": 19783308,
+      "conclusion": "success",
+      "started": "2026-12-17T04:54:40Z",
+      "updated": "2026-12-17T04:55:12Z"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 156597579104,
+      "runId": 50747791528,
+      "name": "Build&Test: node-26, windows-latest",
+      "started": "2026-12-21T07:02:29Z",
+      "completed": "2026-12-21T07:04:57Z"
+    },
+    {
+      "id": 156597579297,
+      "runId": 50747791528,
+      "name": "Build&Test: node-26, macos-latest",
+      "started": "2026-12-21T07:02:28Z",
+      "completed": "2026-12-21T07:03:13Z"
+    },
+    {
+      "id": 156591551494,
+      "runId": 50745880526,
+      "name": "Build&Test: node-26, ubuntu-latest",
+      "started": "2026-12-21T06:48:38Z",
+      "completed": "2026-12-21T06:49:12Z"
+    },
+    {
+      "id": 156591551515,
+      "runId": 50745880526,
+      "name": "Build&Test: node-20, ubuntu-latest",
+      "started": "2026-12-21T06:48:39Z",
+      "completed": "2026-12-21T06:49:28Z"
+    }
+  ]
+}

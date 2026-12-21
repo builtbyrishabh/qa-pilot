@@ -11,7 +11,8 @@ const mime: Record<string, string> = {
   ".mp4": "video/mp4",
 };
 createServer(async (req, res) => {
-  const path = resolve(root, "." + (req.url === "/" ? "/index.html" : req.url?.split("?")[0]));
+  const pathname = (req.url ?? "/").split("?")[0];
+  const path = resolve(root, "." + pathname + (pathname.endsWith("/") ? "index.html" : ""));
   const type = mime[extname(path)];
   if (!path.startsWith(root + sep) || !type) {
     res.writeHead(404).end();
