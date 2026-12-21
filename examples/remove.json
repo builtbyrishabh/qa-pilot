@@ -1,0 +1,86 @@
+{
+  "name": "remove",
+  "goal": "Remove only Quiet Systems from Atlas. First cancel once and check the item survives. After confirmation verify the library after a refresh.",
+  "ready": {
+    "buttons": ["All 12", "Remove Quiet Systems", "Remove Signal Paths", "Remove Paper Cities"]
+  },
+  "steps": [
+    {
+      "do": "Filter the library to Atlas",
+      "expect": {
+        "buttons": ["Remove Quiet Systems", "Remove Signal Paths"],
+        "absent": ["Remove Paper Cities"],
+        "buttonCount": {
+          "prefix": "Remove ",
+          "total": 4
+        }
+      },
+      "op": "click"
+    },
+    {
+      "do": "Open the removal dialog for Quiet Systems",
+      "expect": {
+        "see": ["Remove this source?"],
+        "buttons": ["Remove source"]
+      },
+      "op": "click"
+    },
+    {
+      "do": "Cancel this removal",
+      "expect": {
+        "buttons": ["Remove Quiet Systems", "Remove Signal Paths"],
+        "absent": ["Remove source"],
+        "buttonCount": {
+          "prefix": "Remove ",
+          "total": 4
+        }
+      },
+      "op": "click"
+    },
+    {
+      "do": "Reopen the removal dialog for Quiet Systems",
+      "expect": {
+        "see": ["Remove this source?"],
+        "buttons": ["Remove source"]
+      },
+      "op": "click"
+    },
+    {
+      "do": "Confirm removal",
+      "expect": {
+        "buttons": ["Remove Signal Paths"],
+        "absent": ["Remove Quiet Systems", "Remove source"],
+        "buttonCount": {
+          "prefix": "Remove ",
+          "total": 3
+        }
+      },
+      "op": "click"
+    },
+    {
+      "do": "Reload the page",
+      "expect": {
+        "buttons": [
+          "All 11",
+          "Remove Signal Paths",
+          "Remove Paper Cities",
+          "Remove Soft Shapes",
+          "Remove Line Studies",
+          "Remove Open Space",
+          "Remove Winter Light",
+          "Remove Map Room",
+          "Remove Pastel Forms",
+          "Remove Small Objects",
+          "Remove The Long Way",
+          "Remove New Terrain"
+        ],
+        "absent": ["Remove Quiet Systems"],
+        "buttonCount": {
+          "prefix": "Remove ",
+          "total": 11
+        }
+      },
+      "op": "reload"
+    }
+  ]
+}

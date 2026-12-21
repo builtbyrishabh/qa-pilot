@@ -1,0 +1,54 @@
+{
+  "name": "filter",
+  "goal": "Switch between two creators, then return to the full library.",
+  "ready": {
+    "buttons": ["All 12", "Remove Paper Cities"]
+  },
+  "steps": [
+    {
+      "do": "Show only North lessons",
+      "expect": {
+        "buttons": [
+          "Remove Paper Cities",
+          "Remove Line Studies",
+          "Remove Map Room",
+          "Remove The Long Way"
+        ],
+        "absent": ["Remove Quiet Systems"],
+        "buttonCount": {
+          "prefix": "Remove ",
+          "total": 4
+        }
+      },
+      "op": "click"
+    },
+    {
+      "do": "Show only Forma lessons",
+      "expect": {
+        "buttons": [
+          "Remove Soft Shapes",
+          "Remove Open Space",
+          "Remove Pastel Forms",
+          "Remove New Terrain"
+        ],
+        "absent": ["Remove Paper Cities"],
+        "buttonCount": {
+          "prefix": "Remove ",
+          "total": 4
+        }
+      },
+      "op": "click"
+    },
+    {
+      "do": "Return to all creators",
+      "expect": {
+        "buttons": ["Remove Paper Cities", "Remove Quiet Systems", "Remove Soft Shapes"],
+        "buttonCount": {
+          "prefix": "Remove ",
+          "total": 12
+        }
+      },
+      "op": "click"
+    }
+  ]
+}

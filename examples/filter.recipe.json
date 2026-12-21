@@ -1,0 +1,17 @@
+{
+  "specHash": "d3462c8198b283884616e015f4194c0b023a8023f48b57a7f01e12d6a825a049",
+  "actions": [
+    {
+      "op": "click",
+      "name": "North 4"
+    },
+    {
+      "op": "click",
+      "name": "Forma 4"
+    },
+    {
+      "op": "click",
+      "name": "All 12"
+    }
+  ]
+}

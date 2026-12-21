@@ -1,0 +1,23 @@
+{
+  "specHash": "f88621c64a9cfabbced9afd3fb7029fee8e999bf191d19b1b2f2b1e5c361b9fb",
+  "actions": [
+    {
+      "op": "fill",
+      "name": "Creator handle",
+      "value": "@atlas"
+    },
+    {
+      "op": "click",
+      "name": "Preview source"
+    },
+    {
+      "op": "fill",
+      "name": "Creator handle",
+      "value": "@missing"
+    },
+    {
+      "op": "click",
+      "name": "Preview source"
+    }
+  ]
+}

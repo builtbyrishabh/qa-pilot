@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library · Fieldnotes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui;color:#182535;background:#f8f9fb}
+header{border-bottom:1px solid #e0e4e9;padding:18px 6%;display:flex;align-items:center;gap:12px;background:white}
+header strong{font-size:21px;letter-spacing:-.9px}header i{background:#25399c;color:white;font-style:normal;padding:3px 9px;border-radius:7px}
+header span{margin-left:auto;color:#68717d;font-size:14px}
+main{max-width:980px;margin:40px auto;padding:0 24px}
+h1,h2,p{margin:0}h1{font-size:36px;letter-spacing:-1.5px}p{color:#576375}h2{font-size:21px;letter-spacing:-.5px}
+form,nav,footer{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+button,input{border:1px solid #cdd4dc;padding:10px 16px;border-radius:8px;font:inherit;background:white;color:inherit}
+input{flex:1;min-width:0}button{cursor:pointer;font-size:15px;font-weight:550}
+button:hover{background:#eef1fd}button[aria-pressed=true],.primary{background:#263c97;color:white;border-color:transparent}
+button.primary:hover{background:#1c2d71}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:18px}
+article{border:1px solid #dce1e9;border-radius:12px;overflow:hidden;background:white;padding:14px}
+article b{display:block;margin:12px 0 4px;font-size:18px}
+article p,aside{font-size:14px}
+article button{padding:4px 10px;color:#963720;margin-top:12px}
+svg{width:100%;display:block;border-radius:6px}
+dialog{border:0;border-radius:16px;max-width:min(430px,94vw);padding:26px;box-shadow:0 20px 70px #10214435}
+dialog::backdrop{background:#15223877}dialog p{margin:14px 0}footer{margin-bottom:0;justify-content:end}
+.danger{background:#b22d26;color:white;border-color:transparent}.danger:hover{background:#822319}
+#preview:not(:empty){border-left:4px solid #263c97;background:white;padding:12px;margin-bottom:20px}
+</style>
+<header><i>F</i><strong>Fieldnotes</strong><span>Personal workspace</span></header>
+<main>
+<h1>Source library</h1><p>Collect video lessons and organize them by creator.</p>
+<form><input aria-label="Creator handle" placeholder="Enter a creator handle, e.g. @atlas" required><button class="primary">Preview source</button></form>
+<div id="preview" role="status"></div>
+<nav aria-label="Filter by creator"></nav>
+<section id="cards" aria-label="Saved lessons"></section>
+<dialog aria-labelledby="title"><h2 id="title">Remove this source?</h2><p></p>
+<footer><button id="keep">Keep source</button><button class="danger" id="confirm">Remove source</button></footer></dialog>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+const version=new URL(location.href).searchParams.get('version')
+const creators=['Atlas','North','Forma']
+const seed=['Quiet Systems','Paper Cities','Soft Shapes','Signal Paths','Line Studies','Open Space','Winter Light','Map Room','Pastel Forms','Small Objects','The Long Way','New Terrain'].map((title,i)=>({title,author:creators[i%3],id:i}))
+let items=JSON.parse(localStorage.getItem('library')||'null')||seed
+let active='All', selected
+function draw(){
+ const filters=$('nav'),cards=$('#cards')
+ filters.replaceChildren();cards.replaceChildren()
+ for(const name of ['All',...creators]){
+  const b=document.createElement('button');b.textContent=name+' '+items.filter(x=>name==='All'||x.author===name).length
+  b.setAttribute('aria-pressed',name===active)
+  b.onclick=()=>{active=name;draw()};filters.append(b)
+ }
+ for(const row of items){
+  if(active!=='All'&&active!==row.author&&version!=='leaky-filter')continue
+  const article=document.createElement('article')
+  const [bg,fg]=[['#e9efad','#206351'],['#ffbc8b','#90323f'],['#ccd6ff','#3d42a0']][row.id%3]
+  article.innerHTML='<svg viewBox="0 0 300 116" aria-hidden="true"><rect width="300" height="116" fill="'+bg+'"/><g stroke="'+fg+'" stroke-width="4" fill="none">'+Array.from({length:16},(_,i)=>'<ellipse cx="'+(60+i*12)+'" cy="58" rx="44" ry="76" transform="rotate('+(row.id*29+i*7)+' '+(60+i*12)+' 58)"/>').join('')+'</g></svg><b></b><p></p><button>Remove</button>'
+  article.querySelector('b').textContent=row.title
+  article.querySelector('p').textContent=row.author+' · Lesson '+(row.id+1)+' · '+(8+row.id*3)+' min'
+  const remove=article.querySelector('button')
+  remove.setAttribute('aria-label','Remove '+row.title)
+  remove.onclick=()=>{selected=row; $('dialog p').textContent='“'+row.title+'” will no longer appear in your library.';$('dialog').showModal()}
+  cards.append(article)
+ }
+}
+function commit(){
+ if(version!=='noop')items=items.filter(x=>x.id!==selected.id&&(version!=='collateral'||x.id!==3))
+ if(version!=='volatile')localStorage.setItem('library',JSON.stringify(items))
+ $('dialog').close();draw()
+}
+$('#keep').onclick=()=>version==='cancel-deletes'?commit():$('dialog').close()
+$('#confirm').onclick=commit
+if(version==='rename')$('#keep').textContent='Cancel removal'
+if(version==='missing')$('#confirm').remove()
+$('form').onsubmit=e=>{
+ e.preventDefault()
+ const name=$('input').value.trim()
+ const found=items.filter(x=>'@'+x.author.toLowerCase()===name.toLowerCase())
+ $('#preview').textContent=found.length?found[0].author+' · '+(found.length+(version==='wrong-count'?1:0))+' lessons':'Creator not found'
+}
+$('input').oninput=()=>$('#preview').replaceChildren()
+draw()
+</script>
+</html>

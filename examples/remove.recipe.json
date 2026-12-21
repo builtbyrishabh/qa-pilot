@@ -1,0 +1,28 @@
+{
+  "specHash": "5ba5c114c9fbdf7af6fa27c79c5562f0de8000a31aa26a4678b7b2f46ca46527",
+  "actions": [
+    {
+      "op": "click",
+      "name": "Atlas 4"
+    },
+    {
+      "op": "click",
+      "name": "Remove Quiet Systems"
+    },
+    {
+      "op": "click",
+      "name": "Keep source"
+    },
+    {
+      "op": "click",
+      "name": "Remove Quiet Systems"
+    },
+    {
+      "op": "click",
+      "name": "Remove source"
+    },
+    {
+      "op": "reload"
+    }
+  ]
+}

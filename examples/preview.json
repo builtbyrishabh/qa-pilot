@@ -1,0 +1,45 @@
+{
+  "name": "preview",
+  "goal": "Verify the creator preview for @atlas and a missing handle.",
+  "ready": {
+    "buttons": ["Preview source"]
+  },
+  "steps": [
+    {
+      "do": "Fill the creator handle with @atlas",
+      "expect": {
+        "value": {
+          "name": "Creator handle",
+          "text": "@atlas"
+        }
+      },
+      "op": "fill"
+    },
+    {
+      "do": "Preview the source",
+      "expect": {
+        "see": ["Atlas · 4 lessons"]
+      },
+      "op": "click"
+    },
+    {
+      "do": "Replace the handle with @missing",
+      "expect": {
+        "value": {
+          "name": "Creator handle",
+          "text": "@missing"
+        },
+        "gone": ["Atlas · 4 lessons"]
+      },
+      "op": "fill"
+    },
+    {
+      "do": "Preview the source",
+      "expect": {
+        "see": ["Creator not found"],
+        "gone": ["Atlas · 4 lessons"]
+      },
+      "op": "click"
+    }
+  ]
+}

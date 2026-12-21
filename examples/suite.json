@@ -1,0 +1,7 @@
+{
+  "checks": [
+    { "task": "remove.json", "recipe": "remove.recipe.json" },
+    { "task": "filter.json", "recipe": "filter.recipe.json" },
+    { "task": "preview.json", "recipe": "preview.recipe.json" }
+  ]
+}
