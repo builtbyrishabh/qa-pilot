@@ -1,0 +1,137 @@
+[
+  {
+    "mode": "batch",
+    "passed": true,
+    "ms": 8776,
+    "tokens": 2925,
+    "usage": [
+      {
+        "model": "claude-haiku-5-5",
+        "input": 2,
+        "write": 1297,
+        "read": 0,
+        "output": 275,
+        "usd": 0.0005808,
+        "ms": 3903
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "input": 2,
+        "write": 1033,
+        "read": 0,
+        "output": 316,
+        "usd": 0.0006716000000000001,
+        "ms": 4204
+      }
+    ],
+    "observations": [
+      721,
+      126
+    ],
+    "stepTimesMs": [
+      159,
+      4165,
+      4249,
+      8533,
+      8617,
+      8697,
+      8774
+    ]
+  },
+  {
+    "mode": "mcp",
+    "passed": true,
+    "ms": 19437,
+    "tokens": 14524,
+    "usage": [
+      {
+        "model": "claude-haiku-5-5",
+        "input": 2,
+        "write": 3210,
+        "read": 0,
+        "output": 122,
+        "usd": 0.0010682,
+        "ms": 2906
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "input": 2,
+        "write": 2128,
+        "read": 0,
+        "output": 186,
+        "usd": 0.0008967000000000001,
+        "ms": 3349
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "input": 2,
+        "write": 1855,
+        "read": 0,
+        "output": 157,
+        "usd": 0.0006803,
+        "ms": 2948
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "input": 2,
+        "write": 2213,
+        "read": 0,
+        "output": 127,
+        "usd": 0.0005063,
+        "ms": 2701
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "input": 2,
+        "write": 1938,
+        "read": 0,
+        "output": 337,
+        "usd": 0.0007953000000000001,
+        "ms": 3859
+      },
+      {
+        "model": "claude-haiku-5-5",
+        "input": 2,
+        "write": 2131,
+        "read": 0,
+        "output": 108,
+        "usd": 0.0007430000000000002,
+        "ms": 3052
+      }
+    ],
+    "observations": [
+      5269,
+      2664,
+      2595,
+      2664,
+      2595,
+      2330
+    ],
+    "stepTimesMs": [
+      114,
+      3121,
+      6542,
+      9557,
+      12331,
+      16268,
+      19433
+    ]
+  },
+  {
+    "mode": "replay",
+    "passed": true,
+    "ms": 760,
+    "tokens": 0,
+    "usage": [],
+    "observations": [],
+    "stepTimesMs": [
+      196,
+      347,
+      431,
+      514,
+      599,
+      680,
+      759
+    ]
+  }
+]

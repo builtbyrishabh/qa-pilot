@@ -1,0 +1,5995 @@
+{
+  "meta": {
+    "created": "2026-12-21T07:08:07.431Z",
+    "rounds": 3,
+    "node": "v26.8.2",
+    "arch": "arm64",
+    "platform": "darwin",
+    "browser": "160.0.8195.19",
+    "cli": "2.1.346 (Claude Code)"
+  },
+  "measured": {
+    "mcp": {
+      "trials": 9,
+      "passed": 9,
+      "calls": 39,
+      "tokens": 91409,
+      "ms": 128956
+    },
+    "compact": {
+      "trials": 9,
+      "passed": 9,
+      "calls": 39,
+      "tokens": 51086,
+      "ms": 132446
+    },
+    "full-batch": {
+      "trials": 9,
+      "passed": 9,
+      "calls": 12,
+      "tokens": 32459,
+      "ms": 48181
+    },
+    "batch": {
+      "trials": 9,
+      "passed": 9,
+      "calls": 12,
+      "tokens": 17573,
+      "ms": 46291
+    },
+    "replay": {
+      "trials": 9,
+      "passed": 9,
+      "calls": 0,
+      "tokens": 0,
+      "ms": 4798
+    }
+  },
+  "catches": {
+    "mcp": 7,
+    "batch": 7,
+    "replay": 7
+  },
+  "tasks": {
+    "remove": {
+      "name": "remove",
+      "goal": "Remove only Quiet Systems from Atlas. First cancel once and check the item survives. After confirmation verify the library after a refresh.",
+      "ready": {
+        "buttons": [
+          "All 12",
+          "Remove Quiet Systems",
+          "Remove Signal Paths",
+          "Remove Paper Cities"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Filter the library to Atlas",
+          "op": "click",
+          "expect": {
+            "buttons": [
+              "Remove Quiet Systems",
+              "Remove Signal Paths"
+            ],
+            "absent": [
+              "Remove Paper Cities"
+            ],
+            "buttonCount": {
+              "prefix": "Remove ",
+              "total": 4
+            }
+          }
+        },
+        {
+          "do": "Open the removal dialog for Quiet Systems",
+          "op": "click",
+          "expect": {
+            "buttons": [
+              "Remove source"
+            ],
+            "see": [
+              "Remove this source?"
+            ]
+          }
+        },
+        {
+          "do": "Cancel this removal",
+          "op": "click",
+          "expect": {
+            "buttons": [
+              "Remove Quiet Systems",
+              "Remove Signal Paths"
+            ],
+            "absent": [
+              "Remove source"
+            ],
+            "buttonCount": {
+              "prefix": "Remove ",
+              "total": 4
+            }
+          }
+        },
+        {
+          "do": "Reopen the removal dialog for Quiet Systems",
+          "op": "click",
+          "expect": {
+            "buttons": [
+              "Remove source"
+            ],
+            "see": [
+              "Remove this source?"
+            ]
+          }
+        },
+        {
+          "do": "Confirm removal",
+          "op": "click",
+          "expect": {
+            "buttons": [
+              "Remove Signal Paths"
+            ],
+            "absent": [
+              "Remove Quiet Systems",
+              "Remove source"
+            ],
+            "buttonCount": {
+              "prefix": "Remove ",
+              "total": 3
+            }
+          }
+        },
+        {
+          "do": "Reload the page",
+          "op": "reload",
+          "expect": {
+            "buttons": [
+              "All 11",
+              "Remove Signal Paths",
+              "Remove Paper Cities",
+              "Remove Soft Shapes",
+              "Remove Line Studies",
+              "Remove Open Space",
+              "Remove Winter Light",
+              "Remove Map Room",
+              "Remove Pastel Forms",
+              "Remove Small Objects",
+              "Remove The Long Way",
+              "Remove New Terrain"
+            ],
+            "absent": [
+              "Remove Quiet Systems"
+            ],
+            "buttonCount": {
+              "prefix": "Remove ",
+              "total": 11
+            }
+          }
+        }
+      ]
+    },
+    "filter": {
+      "name": "filter",
+      "goal": "Switch between two creators, then return to the full library.",
+      "ready": {
+        "buttons": [
+          "All 12",
+          "Remove Paper Cities"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Show only North lessons",
+          "op": "click",
+          "expect": {
+            "buttons": [
+              "Remove Paper Cities",
+              "Remove Line Studies",
+              "Remove Map Room",
+              "Remove The Long Way"
+            ],
+            "absent": [
+              "Remove Quiet Systems"
+            ],
+            "buttonCount": {
+              "prefix": "Remove ",
+              "total": 4
+            }
+          }
+        },
+        {
+          "do": "Show only Forma lessons",
+          "op": "click",
+          "expect": {
+            "buttons": [
+              "Remove Soft Shapes",
+              "Remove Open Space",
+              "Remove Pastel Forms",
+              "Remove New Terrain"
+            ],
+            "absent": [
+              "Remove Paper Cities"
+            ],
+            "buttonCount": {
+              "prefix": "Remove ",
+              "total": 4
+            }
+          }
+        },
+        {
+          "do": "Return to all creators",
+          "op": "click",
+          "expect": {
+            "buttons": [
+              "Remove Paper Cities",
+              "Remove Quiet Systems",
+              "Remove Soft Shapes"
+            ],
+            "buttonCount": {
+              "prefix": "Remove ",
+              "total": 12
+            }
+          }
+        }
+      ]
+    },
+    "preview": {
+      "name": "preview",
+      "goal": "Verify the creator preview for @atlas and a missing handle.",
+      "ready": {
+        "buttons": [
+          "Preview source"
+        ]
+      },
+      "steps": [
+        {
+          "do": "Fill the creator handle with @atlas",
+          "op": "fill",
+          "expect": {
+            "value": {
+              "name": "Creator handle",
+              "text": "@atlas"
+            }
+          }
+        },
+        {
+          "do": "Preview the source",
+          "op": "click",
+          "expect": {
+            "see": [
+              "Atlas · 4 lessons"
+            ]
+          }
+        },
+        {
+          "do": "Replace the handle with @missing",
+          "op": "fill",
+          "expect": {
+            "gone": [
+              "Atlas · 4 lessons"
+            ],
+            "value": {
+              "name": "Creator handle",
+              "text": "@missing"
+            }
+          }
+        },
+        {
+          "do": "Preview the source",
+          "op": "click",
+          "expect": {
+            "see": [
+              "Creator not found"
+            ],
+            "gone": [
+              "Atlas · 4 lessons"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "mutations": [
+    {
+      "task": "remove",
+      "version": "cancel-deletes",
+      "step": 3,
+      "error": "Missing button: Remove Quiet Systems"
+    },
+    {
+      "task": "remove",
+      "version": "noop",
+      "step": 5,
+      "error": "Unexpected button: Remove Quiet Systems"
+    },
+    {
+      "task": "remove",
+      "version": "collateral",
+      "step": 5,
+      "error": "Missing button: Remove Signal Paths"
+    },
+    {
+      "task": "remove",
+      "version": "volatile",
+      "step": 6,
+      "error": "Missing button: All 11"
+    },
+    {
+      "task": "remove",
+      "version": "missing",
+      "step": 2,
+      "error": "Missing button: Remove source"
+    },
+    {
+      "task": "filter",
+      "version": "leaky-filter",
+      "step": 1,
+      "error": "Unexpected button: Remove Quiet Systems"
+    },
+    {
+      "task": "preview",
+      "version": "wrong-count",
+      "step": 2,
+      "error": "Missing text: Atlas · 4 lessons"
+    }
+  ],
+  "data": [
+    {
+      "id": "remove-clean-mcp-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "mcp",
+        "passed": true,
+        "ms": 17891,
+        "tokens": 13110,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2566,
+            "read": 0,
+            "output": 155,
+            "usd": 0.0008949,
+            "ms": 2952
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1804,
+            "read": 0,
+            "output": 141,
+            "usd": 0.0004315,
+            "ms": 3024
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2005,
+            "read": 0,
+            "output": 127,
+            "usd": 0.00046469999999999997,
+            "ms": 2580
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1890,
+            "read": 0,
+            "output": 165,
+            "usd": 0.00046070000000000003,
+            "ms": 2616
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2088,
+            "read": 0,
+            "output": 218,
+            "usd": 0.0007857000000000001,
+            "ms": 3698
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1856,
+            "read": 0,
+            "output": 83,
+            "usd": 0.0004129,
+            "ms": 2353
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 166,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3227,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6323,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 8970,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 11656,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 15416,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "decision": 5,
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 17888,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "decision": 6,
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          1747,
+          2086,
+          1747,
+          2086,
+          1542
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-compact-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "compact",
+        "passed": true,
+        "ms": 18377,
+        "tokens": 8060,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 805,
+            "output": 102,
+            "usd": 0.00031105,
+            "ms": 2868
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 695,
+            "output": 147,
+            "usd": 0.00015885,
+            "ms": 2798
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 794,
+            "output": 82,
+            "usd": 0.00012734,
+            "ms": 3314
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 780,
+            "output": 148,
+            "usd": 0.0001604,
+            "ms": 2658
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 878,
+            "output": 319,
+            "usd": 0.00042758,
+            "ms": 3614
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 830,
+            "output": 121,
+            "usd": 0.0003233,
+            "ms": 2554
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 142,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3091,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 5958,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 9342,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 12054,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 15721,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "decision": 5,
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 18376,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "decision": 6,
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          353,
+          475,
+          353,
+          475,
+          313
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-full-batch-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "full-batch",
+        "passed": true,
+        "ms": 7628,
+        "tokens": 5229,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2623,
+            "read": 0,
+            "output": 253,
+            "usd": 0.0009609999999999999,
+            "ms": 3474
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2037,
+            "read": 0,
+            "output": 312,
+            "usd": 0.0009673,
+            "ms": 3571
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 151,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3712,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3775,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 7410,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 7475,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 7535,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 7626,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          2086
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-batch-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "batch",
+        "passed": true,
+        "ms": 7616,
+        "tokens": 3120,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 862,
+            "output": 325,
+            "usd": 0.00055112,
+            "ms": 3507
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 826,
+            "output": 322,
+            "usd": 0.0005388600000000001,
+            "ms": 3548
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 119,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3705,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3781,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 7400,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 7463,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 7524,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 7615,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          475
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-replay-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": true,
+        "ms": 549,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 116,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 192,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 261,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 325,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 395,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 456,
+            "shot": "frames/85b6e4c45ec19a23dbba.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 548,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "filter-clean-compact-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "compact",
+        "passed": true,
+        "ms": 9613,
+        "tokens": 3605,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1163,
+            "read": 0,
+            "output": 112,
+            "usd": 0.00045670000000000004,
+            "ms": 3450
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1040,
+            "read": 0,
+            "output": 118,
+            "usd": 0.0004223,
+            "ms": 3020
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1078,
+            "read": 0,
+            "output": 88,
+            "usd": 0.0004181,
+            "ms": 2756
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 134,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3669,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6745,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 9611,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          347,
+          347
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-full-batch-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "full-batch",
+        "passed": true,
+        "ms": 3058,
+        "tokens": 2732,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2550,
+            "read": 0,
+            "output": 180,
+            "usd": 0.0009022,
+            "ms": 2639
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 155,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2888,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2947,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3056,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          3348
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-batch-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "batch",
+        "passed": true,
+        "ms": 3330,
+        "tokens": 1338,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1181,
+            "read": 0,
+            "output": 155,
+            "usd": 0.00048249999999999996,
+            "ms": 2961
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 112,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3164,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3222,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3328,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-mcp-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "mcp",
+        "passed": true,
+        "ms": 8525,
+        "tokens": 6419,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2534,
+            "read": 0,
+            "output": 106,
+            "usd": 0.0008577999999999999,
+            "ms": 2579
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1744,
+            "read": 0,
+            "output": 146,
+            "usd": 0.000422,
+            "ms": 2573
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1793,
+            "read": 0,
+            "output": 90,
+            "usd": 0.0006332000000000001,
+            "ms": 3003
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 117,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2780,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 5413,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 8523,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          1736,
+          1736
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-replay-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "replay",
+        "passed": true,
+        "ms": 390,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 139,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 213,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 279,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 389,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "preview-clean-full-batch-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "full-batch",
+        "passed": true,
+        "ms": 3870,
+        "tokens": 2786,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2567,
+            "read": 0,
+            "output": 217,
+            "usd": 0.0009968,
+            "ms": 3260
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 115,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3511,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3671,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3750,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 3867,
+            "shot": "frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          3348
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-batch-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "batch",
+        "passed": true,
+        "ms": 3596,
+        "tokens": 1388,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1198,
+            "read": 0,
+            "output": 188,
+            "usd": 0.0005066000000000001,
+            "ms": 3029
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 130,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3270,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3395,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3493,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 3595,
+            "shot": "frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-mcp-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "mcp",
+        "passed": true,
+        "ms": 12035,
+        "tokens": 10936,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2545,
+            "read": 0,
+            "output": 127,
+            "usd": 0.0005727,
+            "ms": 2926
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2606,
+            "read": 0,
+            "output": 125,
+            "usd": 0.0008913,
+            "ms": 3215
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2662,
+            "read": 0,
+            "output": 98,
+            "usd": 0.0008936,
+            "ms": 2744
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2687,
+            "read": 0,
+            "output": 78,
+            "usd": 0.0005766,
+            "ms": 2594
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 147,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3166,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6498,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 9337,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "decision": 3,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 12032,
+            "shot": "frames/698e98eb26031d747313.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          3373,
+          3403,
+          3375
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-compact-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "compact",
+        "passed": true,
+        "ms": 13864,
+        "tokens": 5333,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1175,
+            "read": 0,
+            "output": 32,
+            "usd": 0.00025120000000000003,
+            "ms": 2902
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1223,
+            "read": 0,
+            "output": 86,
+            "usd": 0.00046300000000000003,
+            "ms": 4249
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1272,
+            "read": 0,
+            "output": 155,
+            "usd": 0.0005112000000000001,
+            "ms": 3535
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1305,
+            "read": 0,
+            "output": 77,
+            "usd": 0.00048320000000000004,
+            "ms": 2576
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 143,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3158,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 7547,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 11162,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "decision": 3,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 13861,
+            "shot": "frames/698e98eb26031d747313.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          657,
+          676,
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-replay-1",
+      "version": "clean",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "replay",
+        "passed": true,
+        "ms": 565,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 131,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 213,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 346,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 447,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 563,
+            "shot": "frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "remove-clean-compact-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "compact",
+        "passed": true,
+        "ms": 23033,
+        "tokens": 8124,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 805,
+            "output": 137,
+            "usd": 0.00032855000000000004,
+            "ms": 3356
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 695,
+            "output": 121,
+            "usd": 0.00014605,
+            "ms": 3316
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 794,
+            "output": 140,
+            "usd": 0.00015633999999999998,
+            "ms": 3468
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 780,
+            "output": 142,
+            "usd": 0.0003281,
+            "ms": 6097
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 878,
+            "output": 349,
+            "usd": 0.00044258000000000004,
+            "ms": 3508
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 830,
+            "output": 95,
+            "usd": 0.0003103,
+            "ms": 2700
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 111,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3550,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6944,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 10480,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 16643,
+            "shot": "frames/aac9c8b3ad48d6255e6c.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 20209,
+            "shot": "frames/6fa1ea31636d284674ea.png",
+            "decision": 5,
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 23031,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "decision": 6,
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          353,
+          475,
+          353,
+          475,
+          313
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-full-batch-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "full-batch",
+        "passed": true,
+        "ms": 7225,
+        "tokens": 5253,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 2232,
+            "output": 286,
+            "usd": 0.00055362,
+            "ms": 3434
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 393,
+            "read": 1646,
+            "output": 300,
+            "usd": 0.00059696,
+            "ms": 3212
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 141,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3666,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3739,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 7011,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 7073,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 7134,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 7223,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          2086
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-batch-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "batch",
+        "passed": true,
+        "ms": 7050,
+        "tokens": 3102,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 862,
+            "output": 289,
+            "usd": 0.00045382,
+            "ms": 3311
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 826,
+            "output": 340,
+            "usd": 0.00025646,
+            "ms": 3174
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 120,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3521,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3596,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 6834,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 6897,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 6957,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 7048,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          475
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-mcp-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "mcp",
+        "passed": true,
+        "ms": 21651,
+        "tokens": 13191,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 2175,
+            "output": 253,
+            "usd": 0.00022645,
+            "ms": 3782
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 1414,
+            "output": 152,
+            "usd": 0.00039964000000000004,
+            "ms": 3320
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 388,
+            "read": 1614,
+            "output": 125,
+            "usd": 0.00015644,
+            "ms": 2807
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 1499,
+            "output": 148,
+            "usd": 0.00048829,
+            "ms": 3206
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 1698,
+            "output": 224,
+            "usd": 0.00057908,
+            "ms": 4544
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 1464,
+            "output": 72,
+            "usd": 0.00012924,
+            "ms": 3434
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 132,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4004,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 7380,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 10244,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 13509,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 18106,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "decision": 5,
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 21649,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "decision": 6,
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          1747,
+          2086,
+          1747,
+          2086,
+          1542
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-replay-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": true,
+        "ms": 566,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 131,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 210,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 273,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 337,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 407,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 469,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 564,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "filter-clean-full-batch-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "full-batch",
+        "passed": true,
+        "ms": 3098,
+        "tokens": 2693,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 2160,
+            "output": 140,
+            "usd": 0.0005265000000000001,
+            "ms": 2724
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 114,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2927,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2990,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3096,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          3348
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-batch-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "batch",
+        "passed": true,
+        "ms": 3097,
+        "tokens": 1327,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 790,
+            "output": 144,
+            "usd": 0.0003274,
+            "ms": 2721
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 112,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2916,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2987,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3096,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-mcp-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "mcp",
+        "passed": true,
+        "ms": 9361,
+        "tokens": 6425,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 2143,
+            "output": 90,
+            "usd": 0.00014463,
+            "ms": 2792
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 1354,
+            "output": 154,
+            "usd": 0.00016874000000000001,
+            "ms": 3178
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 1402,
+            "output": 105,
+            "usd": 0.00037432000000000003,
+            "ms": 2995
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 114,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2998,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6249,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 9359,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          1736,
+          1736
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-compact-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "compact",
+        "passed": true,
+        "ms": 7898,
+        "tokens": 3611,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 773,
+            "output": 113,
+            "usd": 0.00014262999999999998,
+            "ms": 2691
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 650,
+            "output": 119,
+            "usd": 0.00029949999999999996,
+            "ms": 2451
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 687,
+            "output": 90,
+            "usd": 0.00013027,
+            "ms": 2390
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 118,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2891,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 5402,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 7897,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          347,
+          347
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-replay-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "replay",
+        "passed": true,
+        "ms": 391,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 136,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 218,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 280,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 389,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "preview-clean-batch-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "batch",
+        "passed": true,
+        "ms": 3448,
+        "tokens": 1422,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 807,
+            "output": 223,
+            "usd": 0.00037057,
+            "ms": 2902
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 113,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3125,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3248,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3346,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 3447,
+            "shot": "frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-mcp-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "mcp",
+        "passed": true,
+        "ms": 12001,
+        "tokens": 10912,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 2154,
+            "output": 77,
+            "usd": 0.00043934,
+            "ms": 2371
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 2215,
+            "output": 105,
+            "usd": 0.00015325,
+            "ms": 2991
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 2271,
+            "output": 154,
+            "usd": 0.0004901100000000001,
+            "ms": 3156
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 2297,
+            "output": 67,
+            "usd": 0.00013466999999999998,
+            "ms": 2973
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 113,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2581,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 5684,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 8935,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "decision": 3,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 11998,
+            "shot": "frames/698e98eb26031d747313.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          3373,
+          3403,
+          3375
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-compact-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "compact",
+        "passed": true,
+        "ms": 11925,
+        "tokens": 5272,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 784,
+            "output": 30,
+            "usd": 0.00027174,
+            "ms": 2535
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 831,
+            "output": 103,
+            "usd": 0.00031341,
+            "ms": 3274
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 880,
+            "output": 139,
+            "usd": 0.0003363,
+            "ms": 3038
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 914,
+            "output": 20,
+            "usd": 0.00009734,
+            "ms": 2508
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 143,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2775,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6165,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 9297,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "decision": 3,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 11923,
+            "shot": "frames/698e98eb26031d747313.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          657,
+          676,
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-full-batch-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "full-batch",
+        "passed": true,
+        "ms": 4123,
+        "tokens": 2763,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 2177,
+            "output": 193,
+            "usd": 0.00019667000000000003,
+            "ms": 3555
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 137,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3791,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3919,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 4019,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 4121,
+            "shot": "frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          3348
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-replay-2",
+      "version": "clean",
+      "round": 2,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "replay",
+        "passed": true,
+        "ms": 531,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 110,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 212,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 328,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 429,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 529,
+            "shot": "frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "remove-clean-full-batch-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "full-batch",
+        "passed": true,
+        "ms": 11102,
+        "tokens": 5458,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 2232,
+            "output": 455,
+            "usd": 0.0007604199999999999,
+            "ms": 5407
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 1646,
+            "output": 339,
+            "usd": 0.00063156,
+            "ms": 5130
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 119,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 5612,
+            "shot": "frames/c9dc7e6261c9695de559.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 5677,
+            "shot": "frames/dde0cbb89840268d4948.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 10881,
+            "shot": "frames/c9dc7e6261c9695de559.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 10943,
+            "shot": "frames/aac9c8b3ad48d6255e6c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 11002,
+            "shot": "frames/6fa1ea31636d284674ea.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 11099,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          2086
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-batch-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "batch",
+        "passed": true,
+        "ms": 9224,
+        "tokens": 3162,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 862,
+            "output": 291,
+            "usd": 0.00041182,
+            "ms": 3967
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 826,
+            "output": 397,
+            "usd": 0.00054386,
+            "ms": 4678
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 142,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4197,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 4273,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 9007,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 9073,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 9130,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 9222,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          475
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-mcp-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "mcp",
+        "passed": true,
+        "ms": 21499,
+        "tokens": 13090,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 2175,
+            "output": 137,
+            "usd": 0.00047245,
+            "ms": 3319
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 1414,
+            "output": 125,
+            "usd": 0.00015504,
+            "ms": 3001
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 1614,
+            "output": 111,
+            "usd": 0.0004925400000000001,
+            "ms": 4117
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 1499,
+            "output": 144,
+            "usd": 0.00050099,
+            "ms": 3663
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 1698,
+            "output": 300,
+            "usd": 0.00058728,
+            "ms": 3982
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 1464,
+            "output": 51,
+            "usd": 0.00011874000000000002,
+            "ms": 2820
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 152,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3575,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6634,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 10808,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 14537,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 18572,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "decision": 5,
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 21496,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "decision": 6,
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          1747,
+          2086,
+          1747,
+          2086,
+          1542
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-compact-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "compact",
+        "passed": true,
+        "ms": 21351,
+        "tokens": 8032,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 805,
+            "output": 160,
+            "usd": 0.00016645,
+            "ms": 3523
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 695,
+            "output": 137,
+            "usd": 0.00015405,
+            "ms": 3459
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 794,
+            "output": 142,
+            "usd": 0.00015734,
+            "ms": 3824
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 780,
+            "output": 141,
+            "usd": 0.0001565,
+            "ms": 3045
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 878,
+            "output": 202,
+            "usd": 0.00036908000000000004,
+            "ms": 3650
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 830,
+            "output": 110,
+            "usd": 0.0003178,
+            "ms": 3272
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 150,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3752,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 7267,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 11149,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 14244,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 17964,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "decision": 5,
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 21350,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "decision": 6,
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          353,
+          475,
+          353,
+          475,
+          313
+        ]
+      }
+    },
+    {
+      "id": "remove-clean-replay-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": true,
+        "ms": 579,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 146,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 230,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 291,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 356,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 424,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 487,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 578,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "filter-clean-batch-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "batch",
+        "passed": true,
+        "ms": 4489,
+        "tokens": 1331,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 790,
+            "output": 147,
+            "usd": 0.00032910000000000003,
+            "ms": 4106
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 118,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4306,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 4377,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 4488,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-mcp-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "mcp",
+        "passed": true,
+        "ms": 11341,
+        "tokens": 6417,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 2143,
+            "output": 93,
+            "usd": 0.00044413000000000005,
+            "ms": 3883
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 393,
+            "read": 1354,
+            "output": 145,
+            "usd": 0.00016484000000000003,
+            "ms": 3640
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 1402,
+            "output": 99,
+            "usd": 0.00036932,
+            "ms": 3427
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 110,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4082,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 7796,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 11339,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          1736,
+          1736
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-compact-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "compact",
+        "passed": true,
+        "ms": 12125,
+        "tokens": 3648,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 773,
+            "output": 100,
+            "usd": 0.00030403000000000006,
+            "ms": 5039
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 650,
+            "output": 164,
+            "usd": 0.0003233,
+            "ms": 3223
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 687,
+            "output": 97,
+            "usd": 0.00029187000000000006,
+            "ms": 3497
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 116,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 5237,
+            "shot": "frames/2d39e5efadf7c7f0225e.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 8529,
+            "shot": "frames/58ec8c81c1c9260e4ee6.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 12123,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          347,
+          347
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-full-batch-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "full-batch",
+        "passed": true,
+        "ms": 3860,
+        "tokens": 2717,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 389,
+            "read": 2160,
+            "output": 166,
+            "usd": 0.00048459999999999996,
+            "ms": 3460
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 140,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3689,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 3751,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3858,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": [
+          3348
+        ]
+      }
+    },
+    {
+      "id": "filter-clean-replay-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "replay",
+        "passed": true,
+        "ms": 384,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 130,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 202,
+            "shot": "frames/6a0516f130da4f516f0b.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 272,
+            "shot": "frames/a6c4616fe4257eb46edf.png",
+            "action": {
+              "op": "click",
+              "name": "Forma 4"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 383,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "click",
+              "name": "All 12"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "preview-clean-mcp-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "mcp",
+        "passed": true,
+        "ms": 14652,
+        "tokens": 10909,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 2154,
+            "output": 131,
+            "usd": 0.00046634,
+            "ms": 5038
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 2215,
+            "output": 86,
+            "usd": 0.00045095000000000004,
+            "ms": 2985
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 2271,
+            "output": 104,
+            "usd": 0.00046581,
+            "ms": 3062
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 2297,
+            "output": 78,
+            "usd": 0.0005309700000000001,
+            "ms": 3031
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 113,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 5254,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 8366,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 11510,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "decision": 3,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 14650,
+            "shot": "frames/698e98eb26031d747313.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          3348,
+          3373,
+          3403,
+          3375
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-compact-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "compact",
+        "passed": true,
+        "ms": 14260,
+        "tokens": 5401,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 784,
+            "output": 97,
+            "usd": 0.00030524,
+            "ms": 3242
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 831,
+            "output": 94,
+            "usd": 0.00030871,
+            "ms": 3210
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 880,
+            "output": 152,
+            "usd": 0.0003423,
+            "ms": 3906
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 392,
+            "read": 914,
+            "output": 77,
+            "usd": 0.00012624,
+            "ms": 3335
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 138,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3485,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6828,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 10834,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "decision": 3,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 14258,
+            "shot": "frames/698e98eb26031d747313.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657,
+          657,
+          676,
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-full-batch-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "full-batch",
+        "passed": true,
+        "ms": 4217,
+        "tokens": 2828,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 2177,
+            "output": 258,
+            "usd": 0.00061037,
+            "ms": 3645
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 144,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3890,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 4011,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 4109,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 4215,
+            "shot": "frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          3348
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-batch-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "batch",
+        "passed": true,
+        "ms": 4441,
+        "tokens": 1383,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 807,
+            "output": 184,
+            "usd": 0.00035107000000000004,
+            "ms": 3857
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 127,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4081,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 4212,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 4322,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 4435,
+            "shot": "frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": [
+          657
+        ]
+      }
+    },
+    {
+      "id": "preview-clean-replay-3",
+      "version": "clean",
+      "round": 3,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "replay",
+        "passed": true,
+        "ms": 843,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 317,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 421,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 626,
+            "shot": "frames/e1e4f4bdd2da10ad8b96.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 718,
+            "shot": "frames/58921a5b08d51a74e4f9.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@missing"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 841,
+            "shot": "frames/698e98eb26031d747313.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            }
+          }
+        ],
+        "observations": []
+      }
+    },
+    {
+      "id": "remove-cancel-deletes-mcp-1",
+      "version": "cancel-deletes",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "mcp",
+        "passed": false,
+        "ms": 15901,
+        "tokens": 6862,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2575,
+            "read": 0,
+            "output": 208,
+            "usd": 0.0009242000000000001,
+            "ms": 4144
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1814,
+            "read": 0,
+            "output": 131,
+            "usd": 0.0006606000000000001,
+            "ms": 3533
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2016,
+            "read": 0,
+            "output": 112,
+            "usd": 0.0007859,
+            "ms": 5793
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 144,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4389,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 7977,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 15899,
+            "shot": "frames/6fa1ea31636d284674ea.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            },
+            "issue": "Missing button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [
+          3371,
+          1770,
+          2109
+        ],
+        "issue": "Missing button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "remove-cancel-deletes-batch-1",
+      "version": "cancel-deletes",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "batch",
+        "passed": false,
+        "ms": 11056,
+        "tokens": 3046,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 862,
+            "output": 277,
+            "usd": 0.00022552000000000002,
+            "ms": 3762
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 826,
+            "output": 296,
+            "usd": 0.00056316,
+            "ms": 4863
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 143,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4001,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 4073,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 11053,
+            "shot": "frames/6fa1ea31636d284674ea.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            },
+            "issue": "Missing button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [
+          657,
+          475
+        ],
+        "issue": "Missing button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "remove-cancel-deletes-replay-1",
+      "version": "cancel-deletes",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2379,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 118,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 192,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 263,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 2376,
+            "shot": "frames/aa292c9eb942c5d9be9e.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            },
+            "issue": "Missing button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "remove-noop-mcp-1",
+      "version": "noop",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "mcp",
+        "passed": false,
+        "ms": 23401,
+        "tokens": 11084,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2570,
+            "read": 0,
+            "output": 163,
+            "usd": 0.0009002000000000001,
+            "ms": 4419
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1809,
+            "read": 0,
+            "output": 117,
+            "usd": 0.0006521000000000001,
+            "ms": 4064
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2010,
+            "read": 0,
+            "output": 114,
+            "usd": 0.0004592,
+            "ms": 3508
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1895,
+            "read": 0,
+            "output": 119,
+            "usd": 0.0004387,
+            "ms": 3730
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2093,
+            "read": 0,
+            "output": 184,
+            "usd": 0.0008567,
+            "ms": 5201
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 121,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4629,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 8749,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 12318,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 16111,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 23399,
+            "shot": "frames/c9dc7e6261c9695de559.png",
+            "decision": 5,
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [
+          3361,
+          1760,
+          2099,
+          1760,
+          2099
+        ],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "remove-noop-batch-1",
+      "version": "noop",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "batch",
+        "passed": false,
+        "ms": 11102,
+        "tokens": 3088,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 862,
+            "output": 318,
+            "usd": 0.00055482,
+            "ms": 4627
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 826,
+            "output": 297,
+            "usd": 0.00049416,
+            "ms": 3940
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 134,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4838,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 4896,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 8905,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 8982,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 11100,
+            "shot": "frames/c9dc7e6261c9695de559.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [
+          657,
+          475
+        ],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "remove-noop-replay-1",
+      "version": "noop",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2533,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 145,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 222,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 292,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 357,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 426,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 2532,
+            "shot": "frames/80434c01cce83767a718.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "remove-collateral-mcp-1",
+      "version": "collateral",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "mcp",
+        "passed": false,
+        "ms": 23141,
+        "tokens": 11136,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2572,
+            "read": 0,
+            "output": 121,
+            "usd": 0.0009847,
+            "ms": 4418
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1811,
+            "read": 0,
+            "output": 97,
+            "usd": 0.0007236,
+            "ms": 5153
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2011,
+            "read": 0,
+            "output": 157,
+            "usd": 0.0004809000000000001,
+            "ms": 3565
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1895,
+            "read": 0,
+            "output": 137,
+            "usd": 0.0004477,
+            "ms": 3508
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2094,
+            "read": 0,
+            "output": 231,
+            "usd": 0.000794,
+            "ms": 3993
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 114,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4607,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 9834,
+            "shot": "frames/aac9c8b3ad48d6255e6c.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 13467,
+            "shot": "frames/c9dc7e6261c9695de559.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 17023,
+            "shot": "frames/aac9c8b3ad48d6255e6c.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 23138,
+            "shot": "frames/8e41bbc975c49ddb32ac.png",
+            "decision": 5,
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Missing button: Remove Signal Paths"
+          }
+        ],
+        "observations": [
+          3367,
+          1766,
+          2105,
+          1766,
+          2105
+        ],
+        "issue": "Missing button: Remove Signal Paths"
+      }
+    },
+    {
+      "id": "remove-collateral-batch-1",
+      "version": "collateral",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "batch",
+        "passed": false,
+        "ms": 11669,
+        "tokens": 3178,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 862,
+            "output": 325,
+            "usd": 0.00053512,
+            "ms": 4867
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 826,
+            "output": 381,
+            "usd": 0.00058716,
+            "ms": 4259
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 134,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 5091,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 5169,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 9491,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 9570,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 11667,
+            "shot": "frames/8e41bbc975c49ddb32ac.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Missing button: Remove Signal Paths"
+          }
+        ],
+        "observations": [
+          657,
+          475
+        ],
+        "issue": "Missing button: Remove Signal Paths"
+      }
+    },
+    {
+      "id": "remove-collateral-replay-1",
+      "version": "collateral",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2525,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 158,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 228,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 295,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 360,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 428,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 2523,
+            "shot": "frames/87ca83ded8b4e474a0a6.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            },
+            "issue": "Missing button: Remove Signal Paths"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove Signal Paths"
+      }
+    },
+    {
+      "id": "remove-volatile-mcp-1",
+      "version": "volatile",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "mcp",
+        "passed": false,
+        "ms": 34877,
+        "tokens": 13160,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2571,
+            "read": 0,
+            "output": 104,
+            "usd": 0.0005664,
+            "ms": 3829
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1811,
+            "read": 0,
+            "output": 128,
+            "usd": 0.0006586000000000001,
+            "ms": 3992
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2011,
+            "read": 0,
+            "output": 166,
+            "usd": 0.0004854000000000001,
+            "ms": 3922
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1896,
+            "read": 0,
+            "output": 166,
+            "usd": 0.0004624,
+            "ms": 3465
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2095,
+            "read": 0,
+            "output": 253,
+            "usd": 0.0008052000000000001,
+            "ms": 3608
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1861,
+            "read": 0,
+            "output": 86,
+            "usd": 0.00041540000000000007,
+            "ms": 13411
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 126,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4040,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 8095,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 12077,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 3,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 15612,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "decision": 4,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 19290,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "decision": 5,
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 34875,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "decision": 6,
+            "action": {
+              "op": "reload"
+            },
+            "issue": "Missing button: All 11"
+          }
+        ],
+        "observations": [
+          3365,
+          1764,
+          2103,
+          1764,
+          2103,
+          1559
+        ],
+        "issue": "Missing button: All 11"
+      }
+    },
+    {
+      "id": "remove-volatile-batch-1",
+      "version": "volatile",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "batch",
+        "passed": false,
+        "ms": 12080,
+        "tokens": 3111,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 389,
+            "read": 862,
+            "output": 279,
+            "usd": 0.00051342,
+            "ms": 4288
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 826,
+            "output": 360,
+            "usd": 0.00055086,
+            "ms": 5222
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 126,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4508,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 4573,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 9855,
+            "shot": "frames/c9dc7e6261c9695de559.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 9924,
+            "shot": "frames/aac9c8b3ad48d6255e6c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 9985,
+            "shot": "frames/6fa1ea31636d284674ea.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 12079,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "reload"
+            },
+            "issue": "Missing button: All 11"
+          }
+        ],
+        "observations": [
+          657,
+          475
+        ],
+        "issue": "Missing button: All 11"
+      }
+    },
+    {
+      "id": "remove-volatile-replay-1",
+      "version": "volatile",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2646,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 182,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 259,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 323,
+            "shot": "frames/9e478175c65f7d0387b7.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 388,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 457,
+            "shot": "frames/6a3790a4f673dafdc9f2.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 519,
+            "shot": "frames/4643c3878253c7d6f2f8.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 2643,
+            "shot": "frames/514958f5328b8ab564f6.png",
+            "action": {
+              "op": "reload"
+            },
+            "issue": "Missing button: All 11"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: All 11"
+      }
+    },
+    {
+      "id": "remove-missing-mcp-1",
+      "version": "missing",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "mcp",
+        "passed": false,
+        "ms": 9819,
+        "tokens": 4707,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2571,
+            "read": 0,
+            "output": 116,
+            "usd": 0.0005724,
+            "ms": 3692
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1810,
+            "read": 0,
+            "output": 206,
+            "usd": 0.00046520000000000003,
+            "ms": 3764
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 133,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3913,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 9817,
+            "shot": "frames/4fdf623dca05c442407b.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Missing button: Remove source"
+          }
+        ],
+        "observations": [
+          3364,
+          1763
+        ],
+        "issue": "Missing button: Remove source"
+      }
+    },
+    {
+      "id": "remove-missing-batch-1",
+      "version": "missing",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "batch",
+        "passed": false,
+        "ms": 5958,
+        "tokens": 1558,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 862,
+            "output": 304,
+            "usd": 0.00023882000000000002,
+            "ms": 3645
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 146,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3882,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 5956,
+            "shot": "frames/4fdf623dca05c442407b.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Missing button: Remove source"
+          }
+        ],
+        "observations": [
+          657
+        ],
+        "issue": "Missing button: Remove source"
+      }
+    },
+    {
+      "id": "remove-missing-replay-1",
+      "version": "missing",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2305,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 154,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 229,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2303,
+            "shot": "frames/4fdf623dca05c442407b.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            },
+            "issue": "Missing button: Remove source"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing button: Remove source"
+      }
+    },
+    {
+      "id": "filter-leaky-filter-mcp-1",
+      "version": "leaky-filter",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "mcp",
+        "passed": false,
+        "ms": 5966,
+        "tokens": 2670,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2541,
+            "read": 0,
+            "output": 127,
+            "usd": 0.0005719,
+            "ms": 3704
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 130,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 5964,
+            "shot": "frames/61f92137af64e0c516d2.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [
+          3369
+        ],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "filter-leaky-filter-batch-1",
+      "version": "leaky-filter",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "batch",
+        "passed": false,
+        "ms": 6254,
+        "tokens": 1329,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 391,
+            "read": 790,
+            "output": 146,
+            "usd": 0.0003284,
+            "ms": 3983
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 145,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 6253,
+            "shot": "frames/61f92137af64e0c516d2.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [
+          657
+        ],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "filter-leaky-filter-replay-1",
+      "version": "leaky-filter",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "filter",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2275,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 123,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 2273,
+            "shot": "frames/61f92137af64e0c516d2.png",
+            "action": {
+              "op": "click",
+              "name": "North 4"
+            },
+            "issue": "Unexpected button: Remove Quiet Systems"
+          }
+        ],
+        "observations": [],
+        "issue": "Unexpected button: Remove Quiet Systems"
+      }
+    },
+    {
+      "id": "preview-wrong-count-mcp-1",
+      "version": "wrong-count",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "mcp",
+        "passed": false,
+        "ms": 9649,
+        "tokens": 5433,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2552,
+            "read": 0,
+            "output": 130,
+            "usd": 0.0008773,
+            "ms": 3295
+          },
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 2614,
+            "read": 0,
+            "output": 133,
+            "usd": 0.0010022,
+            "ms": 3974
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 149,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 3545,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 9647,
+            "shot": "frames/e33ad97c029165586563.png",
+            "decision": 2,
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            },
+            "issue": "Missing text: Atlas · 4 lessons"
+          }
+        ],
+        "observations": [
+          3368,
+          3393
+        ],
+        "issue": "Missing text: Atlas · 4 lessons"
+      }
+    },
+    {
+      "id": "preview-wrong-count-batch-1",
+      "version": "wrong-count",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "batch",
+        "passed": false,
+        "ms": 6569,
+        "tokens": 1391,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 390,
+            "read": 807,
+            "output": 192,
+            "usd": 0.00035407,
+            "ms": 4156
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 131,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 4393,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "decision": 1,
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 6568,
+            "shot": "frames/e33ad97c029165586563.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            },
+            "issue": "Missing text: Atlas · 4 lessons"
+          }
+        ],
+        "observations": [
+          657
+        ],
+        "issue": "Missing text: Atlas · 4 lessons"
+      }
+    },
+    {
+      "id": "preview-wrong-count-replay-1",
+      "version": "wrong-count",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "preview",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2401,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 142,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 226,
+            "shot": "frames/61f59c5ecebe547381cc.png",
+            "action": {
+              "op": "fill",
+              "name": "Creator handle",
+              "value": "@atlas"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 2399,
+            "shot": "frames/e33ad97c029165586563.png",
+            "action": {
+              "op": "click",
+              "name": "Preview source"
+            },
+            "issue": "Missing text: Atlas · 4 lessons"
+          }
+        ],
+        "observations": [],
+        "issue": "Missing text: Atlas · 4 lessons"
+      }
+    },
+    {
+      "id": "remove-rename-replay-1",
+      "version": "rename",
+      "round": 1,
+      "correct": false,
+      "result": {
+        "task": "remove",
+        "mode": "replay",
+        "passed": false,
+        "ms": 2802,
+        "tokens": 0,
+        "usage": [],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 127,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 206,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 270,
+            "shot": "frames/ff9098c7ad8d4392cb4c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 2801,
+            "shot": "frames/ff9098c7ad8d4392cb4c.png",
+            "action": {
+              "op": "click",
+              "name": "Keep source"
+            },
+            "issue": "locator.click: Timeout 2500ms exceeded."
+          }
+        ],
+        "observations": [],
+        "issue": "locator.click: Timeout 2500ms exceeded."
+      }
+    },
+    {
+      "id": "remove-rename-repair-1",
+      "version": "rename",
+      "round": 1,
+      "correct": true,
+      "result": {
+        "task": "remove",
+        "mode": "repair",
+        "passed": true,
+        "ms": 3770,
+        "tokens": 1284,
+        "usage": [
+          {
+            "model": "claude-haiku-5-5",
+            "input": 2,
+            "write": 1188,
+            "read": 0,
+            "output": 94,
+            "usd": 0.00028480000000000004,
+            "ms": 3217
+          }
+        ],
+        "steps": [
+          {
+            "step": 0,
+            "ms": 124,
+            "shot": "frames/514958f5328b8ab564f6.png"
+          },
+          {
+            "step": 1,
+            "ms": 200,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "action": {
+              "op": "click",
+              "name": "Atlas 4"
+            }
+          },
+          {
+            "step": 2,
+            "ms": 267,
+            "shot": "frames/ff9098c7ad8d4392cb4c.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 3,
+            "ms": 3556,
+            "shot": "frames/da86300fe82abd2b2082.png",
+            "decision": 1,
+            "action": {
+              "op": "click",
+              "name": "Cancel removal"
+            }
+          },
+          {
+            "step": 4,
+            "ms": 3619,
+            "shot": "frames/10d15b6dfbae10808525.png",
+            "action": {
+              "op": "click",
+              "name": "Remove Quiet Systems"
+            }
+          },
+          {
+            "step": 5,
+            "ms": 3679,
+            "shot": "frames/85b6e4c45ec19a23dbba.png",
+            "action": {
+              "op": "click",
+              "name": "Remove source"
+            }
+          },
+          {
+            "step": 6,
+            "ms": 3769,
+            "shot": "frames/3f2e4cf0fe301442ed5c.png",
+            "action": {
+              "op": "reload"
+            }
+          }
+        ],
+        "observations": [
+          478
+        ]
+      }
+    }
+  ]
+}

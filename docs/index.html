@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QA Pilot • Browser replay lab</title>
+    <meta
+      name="description"
+      content="Watch a browser test learn, replay and fail. Compare tokens, time and bug detection using the recorded evidence."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="./" class="brand"
+          ><svg aria-hidden="true" width="34" height="32" viewBox="0 0 34 32">
+            <path fill="#4145ce" d="M0 2h10l11 14L10 30H0l11-14Z" />
+            <path fill="#029975" d="M14 2h10l10 14-10 14H14l10-14Z" />
+          </svg>
+          QA Pilot</a
+        ><span>Browser replay lab</span
+        ><a href="https://github.com/builtbyrishabh/qa-pilot">GitHub ↗</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="intro">
+        <h1>How often does a browser test need AI?</h1>
+        <p id="lead">Loading recorded runs…</p>
+      </section>
+      <section id="lab" hidden>
+        <div class="toolrow">
+          <select aria-label="Scenario" id="task">
+            <option value="remove">Cancel, remove & reload</option>
+            <option value="preview">Preview a creator</option>
+            <option value="filter">Switch creators</option>
+          </select>
+          <select aria-label="Round" id="round"></select>
+          <select id="mode" aria-label="Comparison">
+            <option value="batch">Learn in batches</option>
+            <option value="replay">Replay learned steps</option>
+            <option value="compact">Compact observations</option>
+            <option value="full-batch">Batch full snapshots</option>
+          </select>
+          <button id="focus">Focus view</button>
+        </div>
+        <div id="panes">
+          <article></article>
+          <article></article>
+        </div>
+        <div class="transport">
+          <button id="play">▶ Play</button
+          ><input
+            type="range"
+            min="0"
+            step="1"
+            value="0"
+            id="clock"
+            aria-label="Recording time"
+          /><output id="time"></output>
+          <select id="speed" aria-label="Playback speed">
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </div>
+        <p class="note">
+          Recorded runs aligned at launch. Click a step or a screenshot to inspect it. Counts update
+          after each measured action.
+        </p>
+      </section>
+      <section id="totals" hidden>
+        <h2>What saved tokens and time?</h2>
+        <p id="scope"></p>
+        <div class="overflow">
+          <table>
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th>Model requests</th>
+                <th>Tokens</th>
+                <th>Time</th>
+                <th>Passed</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p id="insight"></p>
+      </section>
+      <section id="faults" hidden>
+        <h2>Did faster tests miss bugs?</h2>
+        <p id="score"></p>
+        <div class="evidence">
+          <div id="cases"></div>
+          <div>
+            <a id="evidence" target="_blank"><img alt="Failed assertion screenshot" /></a>
+            <p id="why"></p>
+          </div>
+        </div>
+        <p id="repair"></p>
+      </section>
+      <section id="visual">
+        <h2>A passing test with an invisible button</h2>
+        <p>
+          We made the confirm button fully transparent. Playwright could still click it. The
+          functional check passed. Comparing screenshots flagged both dialog frames.
+        </p>
+        <div class="control">
+          <div>
+            <label for="reveal">Drag to reveal the missing button</label>
+            <input id="reveal" type="range" min="0" max="100" value="65" />
+            <p>
+              Both runs reached the right final state. Only the screenshot check caught the
+              difference.
+            </p>
+            <a href="visual/index.html">Inspect the pixel differences ↗</a>
+          </div>
+          <div class="wipe">
+            <img src="visual/before-02.png" alt="Visible confirmation button" /><img
+              src="visual/after-02.png"
+              alt="Transparent confirmation button"
+            /><i></i>
+          </div>
+        </div>
+      </section>
+      <section id="methods">
+        <h2>How to read this experiment</h2>
+        <p>
+          Three journeys in a fictional source library. The baseline asks a fresh Claude CLI process
+          for one action using a full Playwright MCP snapshot. Batching asks for several actions
+          together. Compact mode keeps named controls, headings and status lines. Replay runs a
+          checked sequence without inference.
+        </p>
+        <p>
+          The same Playwright runner checks the same expected states. Timing includes CLI startup,
+          planning, checks and screenshots, excluding shared browser launch. Token totals include
+          cached reads and writes. The tests start from written specifications. Drafting a
+          specification is a separate cost.
+        </p>
+        <a href="results.json">Raw results and screenshot paths ↗</a> ·
+        <a href="https://github.com/builtbyrishabh/qa-pilot/blob/main/RESEARCH.md"
+          >Method and limitations ↗</a
+        >
+      </section>
+      <footer>Built by <a href="https://github.com/builtbyrishabh">Rishabh Singh</a></footer>
+    </main>
+  </body>
+</html>

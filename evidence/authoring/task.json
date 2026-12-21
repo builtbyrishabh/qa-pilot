@@ -1,0 +1,44 @@
+{
+  "name": "filter-north-then-all-creators",
+  "goal": "Filter the library to North, verify Paper Cities is present and Quiet Systems is absent. Then go back to all creators and verify both are available.",
+  "ready": {
+    "buttons": [
+      "Preview source",
+      "All 12",
+      "Atlas 4",
+      "North 4",
+      "Forma 4"
+    ]
+  },
+  "steps": [
+    {
+      "do": "Click the North 4 filter button",
+      "op": "click",
+      "expect": {
+        "buttons": [
+          "North 4"
+        ],
+        "see": [
+          "Paper Cities"
+        ],
+        "gone": [
+          "Quiet Systems",
+          "Soft Shapes"
+        ]
+      }
+    },
+    {
+      "do": "Click the All 12 filter button",
+      "op": "click",
+      "expect": {
+        "buttons": [
+          "All 12"
+        ],
+        "see": [
+          "Paper Cities",
+          "Quiet Systems"
+        ]
+      }
+    }
+  ]
+}

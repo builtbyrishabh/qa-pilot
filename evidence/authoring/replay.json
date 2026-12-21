@@ -1,0 +1,34 @@
+{
+  "task": "filter-north-then-all-creators",
+  "mode": "replay",
+  "passed": true,
+  "ms": 332,
+  "tokens": 0,
+  "usage": [],
+  "steps": [
+    {
+      "step": 0,
+      "ms": 146,
+      "shot": "00.png"
+    },
+    {
+      "step": 1,
+      "ms": 218,
+      "shot": "01.png",
+      "action": {
+        "op": "click",
+        "name": "North 4"
+      }
+    },
+    {
+      "step": 2,
+      "ms": 329,
+      "shot": "02.png",
+      "action": {
+        "op": "click",
+        "name": "All 12"
+      }
+    }
+  ],
+  "observations": []
+}

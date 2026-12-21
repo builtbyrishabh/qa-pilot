@@ -1,0 +1,47 @@
+{
+  "task": "filter-north-then-all-creators",
+  "mode": "batch",
+  "passed": true,
+  "ms": 6722,
+  "tokens": 1346,
+  "usage": [
+    {
+      "model": "claude-haiku-5-5",
+      "input": 2,
+      "write": 1207,
+      "read": 0,
+      "output": 137,
+      "usd": 0.0004824,
+      "ms": 6364
+    }
+  ],
+  "steps": [
+    {
+      "step": 0,
+      "ms": 138,
+      "shot": "00.png"
+    },
+    {
+      "step": 1,
+      "ms": 6611,
+      "shot": "01.png",
+      "decision": 1,
+      "action": {
+        "op": "click",
+        "name": "North 4"
+      }
+    },
+    {
+      "step": 2,
+      "ms": 6720,
+      "shot": "02.png",
+      "action": {
+        "op": "click",
+        "name": "All 12"
+      }
+    }
+  ],
+  "observations": [
+    657
+  ]
+}

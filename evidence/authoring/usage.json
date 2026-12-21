@@ -1,0 +1,9 @@
+{
+  "model": "claude-haiku-5-5",
+  "input": 2,
+  "write": 1934,
+  "read": 0,
+  "output": 1116,
+  "usd": 0.0011723,
+  "ms": 6207
+}
